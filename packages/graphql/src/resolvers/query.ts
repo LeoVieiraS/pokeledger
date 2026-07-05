@@ -1,4 +1,4 @@
-import { requireUserId } from "@pokemanager/auth";
+import { requireUserId } from "@pokeledger/auth";
 import type { GraphQLContext } from "../context";
 
 export const Query = {

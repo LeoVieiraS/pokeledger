@@ -1,5 +1,5 @@
-import type { GraphQLContext } from "@pokemanager/graphql";
-import { maskError, schema } from "@pokemanager/graphql";
+import type { GraphQLContext } from "@pokeledger/graphql";
+import { maskError, schema } from "@pokeledger/graphql";
 import { createYoga } from "graphql-yoga";
 import type { NextRequest } from "next/server";
 import { auth } from "@/lib/auth";

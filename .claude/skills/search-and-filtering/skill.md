@@ -1,11 +1,11 @@
 ---
 name: search-and-filtering
-description: Define how card search, advanced filtering, sorting, and query semantics should work in Pokemanager.
+description: Define how card search, advanced filtering, sorting, and query semantics should work in PokeLedger.
 ---
 
 # Purpose
 
-This skill defines how users search and filter Pokémon cards in Pokemanager. It covers query semantics, filter composition, sorting rules, and the separation between search logic and presentation.
+This skill defines how users search and filter Pokémon cards in PokeLedger. It covers query semantics, filter composition, sorting rules, and the separation between search logic and presentation.
 
 # Activation criteria
 
@@ -18,7 +18,7 @@ Use this skill when:
 
 # Project context
 
-Pokemanager includes card discovery and collection browsing. Search and filtering are central to usability and should be dependable across the app and API layers.
+PokeLedger includes card discovery and collection browsing. Search and filtering are central to usability and should be dependable across the app and API layers.
 
 # Scope
 

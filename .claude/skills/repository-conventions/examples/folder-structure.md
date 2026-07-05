@@ -1,6 +1,6 @@
 # Example repository structure
 
-This example shows how feature-oriented structure and package ownership should be expressed in Pokemanager.
+This example shows how feature-oriented structure and package ownership should be expressed in PokeLedger.
 
 ```text
 apps/web/src/

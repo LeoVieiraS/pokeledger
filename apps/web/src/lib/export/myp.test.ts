@@ -1,4 +1,4 @@
-import type { ExportRow } from "@pokemanager/domain";
+import type { ExportRow } from "@pokeledger/domain";
 import { describe, expect, it } from "vitest";
 import { buildMyp } from "./myp";
 

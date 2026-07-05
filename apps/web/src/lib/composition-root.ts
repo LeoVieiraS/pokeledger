@@ -1,10 +1,10 @@
-import { BcryptPasswordHasher } from "@pokemanager/auth";
+import { BcryptPasswordHasher } from "@pokeledger/auth";
 import {
   PrismaCardCatalogRepository,
   PrismaCollectionRepository,
   PrismaUserRepository,
   prisma,
-} from "@pokemanager/database";
+} from "@pokeledger/database";
 import {
   DecrementCollectionItem,
   ExportCollection,
@@ -13,7 +13,7 @@ import {
   IncrementCollectionItem,
   ListCollectionProgress,
   RegisterUser,
-} from "@pokemanager/domain";
+} from "@pokeledger/domain";
 
 export const userRepository = new PrismaUserRepository(prisma);
 export const cardCatalogRepository = new PrismaCardCatalogRepository(prisma);

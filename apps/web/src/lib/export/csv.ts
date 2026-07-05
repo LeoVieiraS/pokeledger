@@ -1,4 +1,4 @@
-import type { ExportRow } from "@pokemanager/domain";
+import type { ExportRow } from "@pokeledger/domain";
 
 const HEADER = ["Coleção", "Nome", "Código", "Possui"];
 

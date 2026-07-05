@@ -1,6 +1,6 @@
 "use client";
 
-import { Modal } from "@pokemanager/ui";
+import { Modal } from "@pokeledger/ui";
 import type { PortfolioCardDTO } from "../services/portfolio-queries";
 
 export interface CardZoomModalProps {

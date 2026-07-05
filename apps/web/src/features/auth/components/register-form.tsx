@@ -1,8 +1,8 @@
 "use client";
 
 import { zodResolver } from "@hookform/resolvers/zod";
-import { registerUserInputSchema, type RegisterUserInput } from "@pokemanager/domain";
-import { Button, Input } from "@pokemanager/ui";
+import { registerUserInputSchema, type RegisterUserInput } from "@pokeledger/domain";
+import { Button, Input } from "@pokeledger/ui";
 import { signIn } from "next-auth/react";
 import { useRouter } from "next/navigation";
 import { useState } from "react";

@@ -1,4 +1,4 @@
-import type { CardSet } from "@pokemanager/domain";
+import type { CardSet } from "@pokeledger/domain";
 
 export const CardSetResolver = {
   logoUrl: (parent: CardSet) => parent.images.logo,

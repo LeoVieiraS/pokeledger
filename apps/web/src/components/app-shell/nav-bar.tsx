@@ -3,7 +3,7 @@
 import { signOut } from "next-auth/react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { cn } from "@pokemanager/ui";
+import { cn } from "@pokeledger/ui";
 
 const LINKS = [
   { href: "/dashboard", label: "Dashboard" },
@@ -25,7 +25,7 @@ export function NavBar({ userName }: NavBarProps) {
             <div className="h-3 w-3 rounded-full border border-poke-ink-900 bg-poke-red-500" />
           </div>
           <span className="font-display text-lg font-bold text-poke-ink-900 dark:text-white">
-            Pokemanager
+            PokeLedger
           </span>
         </Link>
 

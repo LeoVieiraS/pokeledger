@@ -1,4 +1,4 @@
-import type { ExportRow } from "@pokemanager/domain";
+import type { ExportRow } from "@pokeledger/domain";
 import PDFDocument from "pdfkit";
 
 export async function buildPdf(rows: ExportRow[]): Promise<Buffer> {

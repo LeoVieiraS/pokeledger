@@ -1,5 +1,5 @@
 {
-  "name": "@pokemanager/graphql",
+  "name": "@pokeledger/graphql",
   "version": "0.0.0",
   "private": true,
   "type": "module",
@@ -14,13 +14,13 @@
   },
   "dependencies": {
     "@graphql-tools/schema": "^10.0.0",
-    "@pokemanager/auth": "workspace:*",
-    "@pokemanager/domain": "workspace:*",
+    "@pokeledger/auth": "workspace:*",
+    "@pokeledger/domain": "workspace:*",
     "graphql": "^16.9.0",
     "graphql-yoga": "^5.10.0"
   },
   "devDependencies": {
-    "@pokemanager/config": "workspace:*",
+    "@pokeledger/config": "workspace:*",
     "typescript": "^5.7.0"
   }
 }

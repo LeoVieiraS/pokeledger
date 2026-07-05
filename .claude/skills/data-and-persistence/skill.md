@@ -1,11 +1,11 @@
 ---
 name: data-and-persistence
-description: Define the persistence architecture, Prisma conventions, repository boundaries, and database access patterns for Pokemanager.
+description: Define the persistence architecture, Prisma conventions, repository boundaries, and database access patterns for PokeLedger.
 ---
 
 # Purpose
 
-This skill defines how persistence should be modeled in Pokemanager. It guides Prisma usage, repository implementation, database access boundaries, and the relationship between domain rules and persistence concerns.
+This skill defines how persistence should be modeled in PokeLedger. It guides Prisma usage, repository implementation, database access boundaries, and the relationship between domain rules and persistence concerns.
 
 # Activation criteria
 
@@ -18,7 +18,7 @@ Use this skill when:
 
 # Project context
 
-Pokemanager needs a durable persistence layer for users, collections, wishlist items, and related metadata. The database layer should be explicit, testable, and kept behind domain boundaries.
+PokeLedger needs a durable persistence layer for users, collections, wishlist items, and related metadata. The database layer should be explicit, testable, and kept behind domain boundaries.
 
 # Scope
 

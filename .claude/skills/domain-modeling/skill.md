@@ -1,11 +1,11 @@
 ---
 name: domain-modeling
-description: Define how core business entities, value objects, invariants, and use cases are modeled for Pokemanager.
+description: Define how core business entities, value objects, invariants, and use cases are modeled for PokeLedger.
 ---
 
 # Purpose
 
-This skill defines the business model for Pokemanager. It guides how entities, value objects, domain rules, and use cases should be designed so that the system remains expressive, type-safe, and independent from infrastructure.
+This skill defines the business model for PokeLedger. It guides how entities, value objects, domain rules, and use cases should be designed so that the system remains expressive, type-safe, and independent from infrastructure.
 
 # Activation criteria
 
@@ -18,7 +18,7 @@ Use this skill when:
 
 # Project context
 
-Pokemanager is centered on collection management, wishlists, statistics, search, and account features. The domain model should make the business rules explicit and protect them from infrastructure details.
+PokeLedger is centered on collection management, wishlists, statistics, search, and account features. The domain model should make the business rules explicit and protect them from infrastructure details.
 
 # Scope
 

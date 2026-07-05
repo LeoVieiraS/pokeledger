@@ -5,7 +5,7 @@ description: Define how users manage desired Pokémon cards, track wishlist inte
 
 # Purpose
 
-This skill defines the wishlist feature for Pokemanager. It covers how users add cards to a wishlist, track desired items, and optionally relate wishlist intent to collection progress.
+This skill defines the wishlist feature for PokeLedger. It covers how users add cards to a wishlist, track desired items, and optionally relate wishlist intent to collection progress.
 
 # Activation criteria
 
@@ -18,7 +18,7 @@ Use this skill when:
 
 # Project context
 
-Pokemanager supports both personal collections and wishlists. Wishlist behavior should be explicit, predictable, and separated from collection state.
+PokeLedger supports both personal collections and wishlists. Wishlist behavior should be explicit, predictable, and separated from collection state.
 
 # Scope
 

@@ -1,6 +1,6 @@
 "use client";
 
-import { ProgressMeter } from "@pokemanager/ui";
+import { ProgressMeter } from "@pokeledger/ui";
 import Link from "next/link";
 import { useCollections } from "../hooks/use-collections";
 

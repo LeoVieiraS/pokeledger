@@ -1,11 +1,11 @@
 ---
 name: graphql-api-contracts
-description: Define the GraphQL schema structure, resolver conventions, and contract discipline for Pokemanager.
+description: Define the GraphQL schema structure, resolver conventions, and contract discipline for PokeLedger.
 ---
 
 # Purpose
 
-This skill defines how GraphQL should be used in Pokemanager. It ensures that the API layer remains simple, explicit, and aligned with the domain model instead of becoming a place for business logic.
+This skill defines how GraphQL should be used in PokeLedger. It ensures that the API layer remains simple, explicit, and aligned with the domain model instead of becoming a place for business logic.
 
 # Activation criteria
 
@@ -18,7 +18,7 @@ Use this skill when:
 
 # Project context
 
-Pokemanager uses GraphQL as a transport layer for the web app. The schema should expose domain operations cleanly and remain independent from UI concerns.
+PokeLedger uses GraphQL as a transport layer for the web app. The schema should expose domain operations cleanly and remain independent from UI concerns.
 
 # Scope
 

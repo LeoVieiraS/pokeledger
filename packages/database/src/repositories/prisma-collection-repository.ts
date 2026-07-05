@@ -1,4 +1,4 @@
-import type { CollectionItem, CollectionRepository } from "@pokemanager/domain";
+import type { CollectionItem, CollectionRepository } from "@pokeledger/domain";
 import type { PrismaClient } from "../client";
 
 export class PrismaCollectionRepository implements CollectionRepository {

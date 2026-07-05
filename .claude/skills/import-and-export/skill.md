@@ -1,11 +1,11 @@
 ---
 name: import-and-export
-description: Define how users import and export Pokémon card collection data safely and consistently in Pokemanager.
+description: Define how users import and export Pokémon card collection data safely and consistently in PokeLedger.
 ---
 
 # Purpose
 
-This skill defines how import and export workflows should be implemented in Pokemanager. It covers parsing, validation, transformation, and safe file handling for collection data exchange.
+This skill defines how import and export workflows should be implemented in PokeLedger. It covers parsing, validation, transformation, and safe file handling for collection data exchange.
 
 # Activation criteria
 
@@ -18,7 +18,7 @@ Use this skill when:
 
 # Project context
 
-Pokemanager includes collection management and future data portability needs. Import and export should be reliable, explicit, and resilient to bad input.
+PokeLedger includes collection management and future data portability needs. Import and export should be reliable, explicit, and resilient to bad input.
 
 # Scope
 

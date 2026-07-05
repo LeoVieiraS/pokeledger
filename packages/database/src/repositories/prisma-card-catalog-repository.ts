@@ -1,4 +1,4 @@
-import type { Card, CardCatalogRepository, CardSet } from "@pokemanager/domain";
+import type { Card, CardCatalogRepository, CardSet } from "@pokeledger/domain";
 import type { PrismaClient } from "../client";
 
 export class PrismaCardCatalogRepository implements CardCatalogRepository {

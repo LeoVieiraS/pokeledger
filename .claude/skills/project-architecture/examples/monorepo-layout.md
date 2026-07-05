@@ -1,6 +1,6 @@
 # Example monorepo layout
 
-This example shows the intended package organization for Pokemanager.
+This example shows the intended package organization for PokeLedger.
 
 ```text
 apps/

@@ -1,4 +1,4 @@
-import type { PasswordHasher } from "@pokemanager/domain";
+import type { PasswordHasher } from "@pokeledger/domain";
 import bcrypt from "bcryptjs";
 
 const SALT_ROUNDS = 12;

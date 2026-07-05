@@ -9,7 +9,7 @@ test("form fields keep readable contrast between text and background in dark mod
   await page.waitForLoadState("networkidle");
 
   const emailInput = page.getByLabel("E-mail");
-  await emailInput.fill("teste@pokemanager.test");
+  await emailInput.fill("teste@pokeledger.test");
 
   const { color, backgroundColor } = await emailInput.evaluate((el) => {
     const style = getComputedStyle(el);

@@ -1,6 +1,6 @@
 "use client";
 
-import { CardFrame, IconButton } from "@pokemanager/ui";
+import { CardFrame, IconButton } from "@pokeledger/ui";
 import type { PortfolioCardDTO } from "../services/portfolio-queries";
 
 export interface PortfolioCardTileProps {

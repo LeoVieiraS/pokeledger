@@ -1,4 +1,4 @@
-# Pokemanager
+# PokeLedger
 
 Gerenciador de coleções de cartas Pokémon TCG: dashboard, portfólio por coleção (set),
 controle de quantidade por carta, exportação em CSV/PDF e autenticação multiusuário.
@@ -20,8 +20,8 @@ cp .env.example .env
 
 docker compose up -d postgres
 
-yarn workspace @pokemanager/database run db:migrate --name init
-yarn workspace @pokemanager/database run db:seed   # popula sets/cartas reais via pokemontcg.io
+yarn workspace @pokeledger/database run db:migrate --name init
+yarn workspace @pokeledger/database run db:seed   # popula sets/cartas reais via pokemontcg.io
 
 cp .env apps/web/.env.local
 yarn workspace web run dev
@@ -34,7 +34,7 @@ Acesse http://localhost:3000 — crie uma conta em `/register`.
 - `yarn turbo run typecheck` — typecheck em todos os pacotes
 - `yarn turbo run test` — testes unitários (Vitest) de domain/auth
 - `yarn workspace web exec playwright test` — testes end-to-end (Playwright)
-- `yarn workspace @pokemanager/database run db:seed` — resincroniza os sets/cartas mais
+- `yarn workspace @pokeledger/database run db:seed` — resincroniza os sets/cartas mais
   recentes da Pokémon TCG API (padrão: 8 sets mais recentes, ajustável via `SEED_SET_COUNT`)
 
 ## Estrutura

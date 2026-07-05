@@ -1066,12 +1066,12 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@pokemanager/auth@workspace:*, @pokemanager/auth@workspace:packages/auth":
+"@pokeledger/auth@workspace:*, @pokeledger/auth@workspace:packages/auth":
   version: 0.0.0-use.local
-  resolution: "@pokemanager/auth@workspace:packages/auth"
+  resolution: "@pokeledger/auth@workspace:packages/auth"
   dependencies:
-    "@pokemanager/config": "workspace:*"
-    "@pokemanager/domain": "workspace:*"
+    "@pokeledger/config": "workspace:*"
+    "@pokeledger/domain": "workspace:*"
     "@types/node": "npm:^22.10.0"
     bcryptjs: "npm:^3.0.2"
     next: "npm:^15.1.0"
@@ -1083,9 +1083,9 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@pokemanager/config@workspace:*, @pokemanager/config@workspace:packages/config":
+"@pokeledger/config@workspace:*, @pokeledger/config@workspace:packages/config":
   version: 0.0.0-use.local
-  resolution: "@pokemanager/config@workspace:packages/config"
+  resolution: "@pokeledger/config@workspace:packages/config"
   dependencies:
     "@eslint/js": "npm:^9.17.0"
     eslint-config-prettier: "npm:^9.1.0"
@@ -1093,12 +1093,12 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@pokemanager/database@workspace:*, @pokemanager/database@workspace:packages/database":
+"@pokeledger/database@workspace:*, @pokeledger/database@workspace:packages/database":
   version: 0.0.0-use.local
-  resolution: "@pokemanager/database@workspace:packages/database"
+  resolution: "@pokeledger/database@workspace:packages/database"
   dependencies:
-    "@pokemanager/config": "workspace:*"
-    "@pokemanager/domain": "workspace:*"
+    "@pokeledger/config": "workspace:*"
+    "@pokeledger/domain": "workspace:*"
     "@prisma/client": "npm:^6.1.0"
     "@types/node": "npm:^22.10.0"
     prisma: "npm:^6.1.0"
@@ -1107,46 +1107,46 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@pokemanager/domain@workspace:*, @pokemanager/domain@workspace:packages/domain":
+"@pokeledger/domain@workspace:*, @pokeledger/domain@workspace:packages/domain":
   version: 0.0.0-use.local
-  resolution: "@pokemanager/domain@workspace:packages/domain"
+  resolution: "@pokeledger/domain@workspace:packages/domain"
   dependencies:
-    "@pokemanager/config": "workspace:*"
+    "@pokeledger/config": "workspace:*"
     typescript: "npm:^5.7.0"
     vitest: "npm:^2.1.0"
     zod: "npm:^3.24.0"
   languageName: unknown
   linkType: soft
 
-"@pokemanager/graphql@workspace:*, @pokemanager/graphql@workspace:packages/graphql":
+"@pokeledger/graphql@workspace:*, @pokeledger/graphql@workspace:packages/graphql":
   version: 0.0.0-use.local
-  resolution: "@pokemanager/graphql@workspace:packages/graphql"
+  resolution: "@pokeledger/graphql@workspace:packages/graphql"
   dependencies:
     "@graphql-tools/schema": "npm:^10.0.0"
-    "@pokemanager/auth": "workspace:*"
-    "@pokemanager/config": "workspace:*"
-    "@pokemanager/domain": "workspace:*"
+    "@pokeledger/auth": "workspace:*"
+    "@pokeledger/config": "workspace:*"
+    "@pokeledger/domain": "workspace:*"
     graphql: "npm:^16.9.0"
     graphql-yoga: "npm:^5.10.0"
     typescript: "npm:^5.7.0"
   languageName: unknown
   linkType: soft
 
-"@pokemanager/shared@workspace:*, @pokemanager/shared@workspace:packages/shared":
+"@pokeledger/shared@workspace:*, @pokeledger/shared@workspace:packages/shared":
   version: 0.0.0-use.local
-  resolution: "@pokemanager/shared@workspace:packages/shared"
+  resolution: "@pokeledger/shared@workspace:packages/shared"
   dependencies:
-    "@pokemanager/config": "workspace:*"
+    "@pokeledger/config": "workspace:*"
     typescript: "npm:^5.7.0"
     zod: "npm:^3.24.0"
   languageName: unknown
   linkType: soft
 
-"@pokemanager/ui@workspace:*, @pokemanager/ui@workspace:packages/ui":
+"@pokeledger/ui@workspace:*, @pokeledger/ui@workspace:packages/ui":
   version: 0.0.0-use.local
-  resolution: "@pokemanager/ui@workspace:packages/ui"
+  resolution: "@pokeledger/ui@workspace:packages/ui"
   dependencies:
-    "@pokemanager/config": "workspace:*"
+    "@pokeledger/config": "workspace:*"
     "@radix-ui/react-dialog": "npm:^1.1.4"
     "@types/react": "npm:^19.0.0"
     "@types/react-dom": "npm:^19.0.0"
@@ -4454,9 +4454,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"pokemanager@workspace:.":
+"pokeledger@workspace:.":
   version: 0.0.0-use.local
-  resolution: "pokemanager@workspace:."
+  resolution: "pokeledger@workspace:."
   dependencies:
     eslint: "npm:^9.17.0"
     turbo: "npm:^2.5.0"
@@ -5430,13 +5430,13 @@ __metadata:
   dependencies:
     "@hookform/resolvers": "npm:^3.9.0"
     "@playwright/test": "npm:^1.49.0"
-    "@pokemanager/auth": "workspace:*"
-    "@pokemanager/config": "workspace:*"
-    "@pokemanager/database": "workspace:*"
-    "@pokemanager/domain": "workspace:*"
-    "@pokemanager/graphql": "workspace:*"
-    "@pokemanager/shared": "workspace:*"
-    "@pokemanager/ui": "workspace:*"
+    "@pokeledger/auth": "workspace:*"
+    "@pokeledger/config": "workspace:*"
+    "@pokeledger/database": "workspace:*"
+    "@pokeledger/domain": "workspace:*"
+    "@pokeledger/graphql": "workspace:*"
+    "@pokeledger/shared": "workspace:*"
+    "@pokeledger/ui": "workspace:*"
     "@tailwindcss/postcss": "npm:^4.0.0"
     "@tanstack/react-query": "npm:^5.62.0"
     "@types/node": "npm:^22.10.0"

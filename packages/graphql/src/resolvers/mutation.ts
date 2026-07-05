@@ -1,5 +1,5 @@
-import { requireUserId } from "@pokemanager/auth";
-import type { RegisterUserInput } from "@pokemanager/domain";
+import { requireUserId } from "@pokeledger/auth";
+import type { RegisterUserInput } from "@pokeledger/domain";
 import type { GraphQLContext } from "../context";
 
 export const Mutation = {

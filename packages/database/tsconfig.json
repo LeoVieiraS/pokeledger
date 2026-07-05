@@ -1,5 +1,5 @@
 {
-  "extends": "@pokemanager/config/tsconfig-base.json",
+  "extends": "@pokeledger/config/tsconfig-base.json",
   "compilerOptions": {
     "outDir": "dist",
     "rootDir": "src"

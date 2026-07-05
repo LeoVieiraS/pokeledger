@@ -3,7 +3,7 @@ import {
   NotFoundError,
   UnauthorizedError,
   ValidationError,
-} from "@pokemanager/domain";
+} from "@pokeledger/domain";
 import { GraphQLError } from "graphql";
 import type { MaskError } from "graphql-yoga";
 

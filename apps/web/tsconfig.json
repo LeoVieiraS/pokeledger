@@ -1,5 +1,5 @@
 {
-  "extends": "@pokemanager/config/tsconfig-react.json",
+  "extends": "@pokeledger/config/tsconfig-react.json",
   "compilerOptions": {
     "plugins": [{ "name": "next" }],
     "paths": {

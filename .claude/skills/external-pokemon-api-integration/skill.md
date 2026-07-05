@@ -1,11 +1,11 @@
 ---
 name: external-pokemon-api-integration
-description: Define how Pokemanager integrates with external Pokémon data sources while preserving clean boundaries and resilience.
+description: Define how PokeLedger integrates with external Pokémon data sources while preserving clean boundaries and resilience.
 ---
 
 # Purpose
 
-This skill defines how external Pokémon API integration should be implemented in Pokemanager. It covers adapter design, normalization, resilience, caching, rate-limit awareness, and avoiding leakage of external concerns into the domain.
+This skill defines how external Pokémon API integration should be implemented in PokeLedger. It covers adapter design, normalization, resilience, caching, rate-limit awareness, and avoiding leakage of external concerns into the domain.
 
 # Activation criteria
 
@@ -18,7 +18,7 @@ Use this skill when:
 
 # Project context
 
-Pokemanager uses external Pokémon-related data to enrich the collection experience. The integration must stay behind clear boundaries so the domain remains independent from third-party APIs.
+PokeLedger uses external Pokémon-related data to enrich the collection experience. The integration must stay behind clear boundaries so the domain remains independent from third-party APIs.
 
 # Scope
 

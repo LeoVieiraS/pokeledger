@@ -3,18 +3,18 @@ services:
     image: postgres:16-alpine
     restart: unless-stopped
     environment:
-      POSTGRES_USER: pokemanager
-      POSTGRES_PASSWORD: pokemanager
-      POSTGRES_DB: pokemanager
+      POSTGRES_USER: pokeledger
+      POSTGRES_PASSWORD: pokeledger
+      POSTGRES_DB: pokeledger
     ports:
       - "5432:5432"
     volumes:
-      - pokemanager-postgres-data:/var/lib/postgresql/data
+      - pokeledger-postgres-data:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U pokemanager"]
+      test: ["CMD-SHELL", "pg_isready -U pokeledger"]
       interval: 5s
       timeout: 5s
       retries: 10
 
 volumes:
-  pokemanager-postgres-data:
+  pokeledger-postgres-data:

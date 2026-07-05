@@ -2,12 +2,12 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   transpilePackages: [
-    "@pokemanager/domain",
-    "@pokemanager/database",
-    "@pokemanager/auth",
-    "@pokemanager/graphql",
-    "@pokemanager/ui",
-    "@pokemanager/shared",
+    "@pokeledger/domain",
+    "@pokeledger/database",
+    "@pokeledger/auth",
+    "@pokeledger/graphql",
+    "@pokeledger/ui",
+    "@pokeledger/shared",
   ],
   serverExternalPackages: ["pdfkit", "@prisma/client"],
   images: {

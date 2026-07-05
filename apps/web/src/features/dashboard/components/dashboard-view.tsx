@@ -1,6 +1,6 @@
 "use client";
 
-import { ProgressMeter, StatTile } from "@pokemanager/ui";
+import { ProgressMeter, StatTile } from "@pokeledger/ui";
 import Link from "next/link";
 import { useDashboard } from "../hooks/use-dashboard";
 

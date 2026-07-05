@@ -1,4 +1,4 @@
-import type { Card } from "@pokemanager/domain";
+import type { Card } from "@pokeledger/domain";
 
 export const CardResolver = {
   smallImageUrl: (parent: Card) => parent.images.small,

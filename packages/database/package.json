@@ -1,5 +1,5 @@
 {
-  "name": "@pokemanager/database",
+  "name": "@pokeledger/database",
   "version": "0.0.0",
   "private": true,
   "type": "module",
@@ -17,11 +17,11 @@
     "db:seed": "tsx --env-file=../../.env src/pokemon-tcg/seed.ts"
   },
   "dependencies": {
-    "@pokemanager/domain": "workspace:*",
+    "@pokeledger/domain": "workspace:*",
     "@prisma/client": "^6.1.0"
   },
   "devDependencies": {
-    "@pokemanager/config": "workspace:*",
+    "@pokeledger/config": "workspace:*",
     "@types/node": "^22.10.0",
     "prisma": "^6.1.0",
     "tsx": "^4.19.0",

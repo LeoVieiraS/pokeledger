@@ -1,8 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import type { ExportScope } from "@pokemanager/domain";
-import { Select } from "@pokemanager/ui";
+import type { ExportScope } from "@pokeledger/domain";
+import { Select } from "@pokeledger/ui";
 
 export interface ExportControlsProps {
   setId: string;

@@ -1,4 +1,4 @@
-import { UnauthorizedError } from "@pokemanager/domain";
+import { UnauthorizedError } from "@pokeledger/domain";
 
 export function requireUserId(userId: string | null | undefined): string {
   if (!userId) {

@@ -1,0 +1,12 @@
+Crie um sistema para gerir uma colecao de pokemon TCG
+
+O sitema deve consistir de frontend e backend graphql, o frontend deve ser responsivo
+Contexto do sistema:
+Aplicacao que gerencia colecoes de pokemon TCG, consiste em:  
+* Exibir dashboard com o total de cartas, colecoes em andamento e quantidade em cada uma delas e quanto falta.
+* Usuario consegue acessar aba de portifolio que lista cartas por colecao, apresenta todas as cartas com miniatura da imagem e aparece a quantidade que o usuario possui. usuario pode clicar e incrementar essa quantidade ou decrementar.
+Sistema tem login e permite multiplos usuarios, cada um com sum colecao independente.
+é possivel exportar em CSV ou PDF as colecoes, nessas exportacoes temos os seguintes dados das cartas: nome, codigo e se possui ou nao a carta.
+O usuario pode escolher expostar a colecao toda, somente as que possui ou somente as que nao possui.
+o div da carta no potifólio deve conter os botoes para alterar a quantidade e se clicar no meio da miniatura é exibido a carta em tamanho grande na tela, responsiva, e com o botao para fechar e voltar a exibicao anterior.
+O frontend deve possuir uma identidade visual, com elementos bonitos e design moderno e tema pokemon

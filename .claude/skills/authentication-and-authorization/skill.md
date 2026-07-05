@@ -1,11 +1,11 @@
 ---
 name: authentication-and-authorization
-description: Define how users authenticate, manage sessions, and access protected resources in Pokemanager.
+description: Define how users authenticate, manage sessions, and access protected resources in PokeLedger.
 ---
 
 # Purpose
 
-This skill defines the authentication and authorization approach for Pokemanager. It covers identity, session handling, access control, and secure boundaries for protected features.
+This skill defines the authentication and authorization approach for PokeLedger. It covers identity, session handling, access control, and secure boundaries for protected features.
 
 # Activation criteria
 
@@ -19,7 +19,7 @@ Use this skill when:
 
 # Project context
 
-Pokemanager includes user accounts, personal collections, wishlists, and future premium features. Authentication must be reliable, secure, and independent from the UI layer.
+PokeLedger includes user accounts, personal collections, wishlists, and future premium features. Authentication must be reliable, secure, and independent from the UI layer.
 
 # Scope
 

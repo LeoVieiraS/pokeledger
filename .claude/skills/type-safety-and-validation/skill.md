@@ -1,6 +1,6 @@
 ---
 name: type-safety-and-validation
-description: Standardize how TypeScript, Zod, runtime validation, and shared contracts are used across the Pokemanager codebase.
+description: Standardize how TypeScript, Zod, runtime validation, and shared contracts are used across the PokeLedger codebase.
 ---
 
 # Purpose
@@ -19,7 +19,7 @@ Use this skill when:
 
 # Project context
 
-Pokemanager relies on TypeScript, Zod, and explicit contracts to preserve correctness. The architecture requires that business rules remain independent from infrastructure and that the domain model remains predictable and testable.
+PokeLedger relies on TypeScript, Zod, and explicit contracts to preserve correctness. The architecture requires that business rules remain independent from infrastructure and that the domain model remains predictable and testable.
 
 # Scope
 

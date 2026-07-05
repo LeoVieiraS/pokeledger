@@ -8,7 +8,7 @@ export default function AuthLayout({ children }: { children: ReactNode }) {
           <div className="flex h-16 w-16 items-center justify-center rounded-full border-4 border-poke-ink-900 bg-white shadow-lg">
             <div className="h-6 w-6 rounded-full border-2 border-poke-ink-900 bg-poke-red-500" />
           </div>
-          <h1 className="font-display text-2xl font-bold text-white">Pokemanager</h1>
+          <h1 className="font-display text-2xl font-bold text-white">PokeLedger</h1>
           <p className="text-sm text-poke-red-100">Sua coleção de cartas TCG em um só lugar</p>
         </div>
         <div className="rounded-card bg-white p-6 shadow-xl">{children}</div>

@@ -1,5 +1,5 @@
-import type { ExportScope } from "@pokemanager/domain";
-import { NotFoundError } from "@pokemanager/domain";
+import type { ExportScope } from "@pokeledger/domain";
+import { NotFoundError } from "@pokeledger/domain";
 import type { NextRequest } from "next/server";
 import { auth } from "@/lib/auth";
 import { useCases } from "@/lib/composition-root";

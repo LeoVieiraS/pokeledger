@@ -1,4 +1,4 @@
-import { createAuthConfig } from "@pokemanager/auth";
+import { createAuthConfig } from "@pokeledger/auth";
 import NextAuth from "next-auth";
 import { passwordHasher, userRepository } from "./composition-root";
 

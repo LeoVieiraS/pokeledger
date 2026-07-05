@@ -1,5 +1,5 @@
 {
-  "name": "@pokemanager/ui",
+  "name": "@pokeledger/ui",
   "version": "0.0.0",
   "private": true,
   "type": "module",
@@ -22,7 +22,7 @@
     "react-dom": "^19.0.0"
   },
   "devDependencies": {
-    "@pokemanager/config": "workspace:*",
+    "@pokeledger/config": "workspace:*",
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
     "react": "^19.0.0",

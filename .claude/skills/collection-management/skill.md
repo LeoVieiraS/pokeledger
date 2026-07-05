@@ -1,6 +1,6 @@
 ---
 name: collection-management
-description: Define how users create, update, organize, and inspect their Pokémon card collections in Pokemanager.
+description: Define how users create, update, organize, and inspect their Pokémon card collections in PokeLedger.
 ---
 
 # Purpose
@@ -18,7 +18,7 @@ Use this skill when:
 
 # Project context
 
-Collection management is the core feature of Pokemanager. Users need a reliable way to track owned cards, maintain quantities, browse expansions, and view useful insights.
+Collection management is the core feature of PokeLedger. Users need a reliable way to track owned cards, maintain quantities, browse expansions, and view useful insights.
 
 # Scope
 

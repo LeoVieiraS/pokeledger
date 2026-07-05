@@ -1,11 +1,11 @@
 ---
 name: deployment-and-operations
-description: Define the deployment, environment, and operational conventions for running Pokemanager on Vercel and related infrastructure.
+description: Define the deployment, environment, and operational conventions for running PokeLedger on Vercel and related infrastructure.
 ---
 
 # Purpose
 
-This skill defines how Pokemanager should be deployed, configured, and operated in development and production environments. It covers Vercel deployment expectations, environment management, runtime configuration, and operational readiness.
+This skill defines how PokeLedger should be deployed, configured, and operated in development and production environments. It covers Vercel deployment expectations, environment management, runtime configuration, and operational readiness.
 
 # Activation criteria
 
@@ -19,7 +19,7 @@ Use this skill when:
 
 # Project context
 
-Pokemanager is intended to be deployed on Vercel as a web application. The deployment process should be predictable, secure, and simple while still supporting the needs of a growing product.
+PokeLedger is intended to be deployed on Vercel as a web application. The deployment process should be predictable, secure, and simple while still supporting the needs of a growing product.
 
 # Scope
 

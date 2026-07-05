@@ -1,4 +1,4 @@
-import { baseConfig } from "@pokemanager/config/eslint";
+import { baseConfig } from "@pokeledger/config/eslint";
 
 export default [
   ...baseConfig,

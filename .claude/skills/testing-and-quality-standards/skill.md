@@ -1,6 +1,6 @@
 ---
 name: testing-and-quality-standards
-description: Define the testing strategy, quality bar, and verification practices for the Pokemanager monorepo.
+description: Define the testing strategy, quality bar, and verification practices for the PokeLedger monorepo.
 ---
 
 # Purpose
@@ -19,7 +19,7 @@ Use this skill when:
 
 # Project context
 
-Pokemanager is expected to grow steadily and to support critical user flows such as collection management, authentication, search, and import/export. A reliable testing strategy is essential to preserve confidence as the system evolves.
+PokeLedger is expected to grow steadily and to support critical user flows such as collection management, authentication, search, and import/export. A reliable testing strategy is essential to preserve confidence as the system evolves.
 
 # Scope
 

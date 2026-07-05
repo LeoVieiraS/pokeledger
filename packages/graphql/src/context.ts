@@ -5,7 +5,7 @@ import type {
   IncrementCollectionItem,
   ListCollectionProgress,
   RegisterUser,
-} from "@pokemanager/domain";
+} from "@pokeledger/domain";
 
 export interface GraphQLUseCases {
   readonly registerUser: RegisterUser;

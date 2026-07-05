@@ -1,4 +1,4 @@
-import type { CreateUserData, User, UserRepository } from "@pokemanager/domain";
+import type { CreateUserData, User, UserRepository } from "@pokeledger/domain";
 import type { PrismaClient } from "../client";
 
 export class PrismaUserRepository implements UserRepository {

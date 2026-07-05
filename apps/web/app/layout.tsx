@@ -4,7 +4,7 @@ import { Providers } from "@/lib/providers";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Pokemanager — Gerencie sua coleção de cartas Pokémon TCG",
+  title: "PokeLedger — Gerencie sua coleção de cartas Pokémon TCG",
   description: "Dashboard, portfólio e exportação da sua coleção de cartas Pokémon TCG.",
 };
 

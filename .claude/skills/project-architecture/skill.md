@@ -1,11 +1,11 @@
 ---
 name: project-architecture
-description: Define and preserve the modular monorepo architecture for Pokemanager, keeping business rules independent from frameworks, infrastructure, and delivery concerns.
+description: Define and preserve the modular monorepo architecture for PokeLedger, keeping business rules independent from frameworks, infrastructure, and delivery concerns.
 ---
 
 # Purpose
 
-This skill is the architectural foundation of the Pokemanager project. It defines the monorepo structure, package boundaries, dependency direction, and decision-making rules that keep the codebase maintainable, testable, and framework-independent over time.
+This skill is the architectural foundation of the PokeLedger project. It defines the monorepo structure, package boundaries, dependency direction, and decision-making rules that keep the codebase maintainable, testable, and framework-independent over time.
 
 It is the authoritative reference for how the system should be organized before implementation begins.
 
@@ -45,7 +45,7 @@ Use this skill when:
 
 # Project context
 
-Pokemanager is a modern web application for managing Pokémon card collections. The project targets:
+PokeLedger is a modern web application for managing Pokémon card collections. The project targets:
 
 - a modular monorepo structure
 - long-term maintainability and simplicity

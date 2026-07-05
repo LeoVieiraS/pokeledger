@@ -1,11 +1,11 @@
 ---
 name: repository-conventions
-description: Establish the shared conventions for file organization, naming, imports, package structure, and code style across the Pokemanager monorepo.
+description: Establish the shared conventions for file organization, naming, imports, package structure, and code style across the PokeLedger monorepo.
 ---
 
 # Purpose
 
-This skill defines the baseline conventions that every contributor should follow when working in the Pokemanager repository. It reduces ambiguity, improves consistency, and keeps the codebase readable and maintainable as it grows.
+This skill defines the baseline conventions that every contributor should follow when working in the PokeLedger repository. It reduces ambiguity, improves consistency, and keeps the codebase readable and maintainable as it grows.
 
 It is the primary reference for how files, modules, packages, and imports should be organized.
 
@@ -22,7 +22,7 @@ Use this skill when:
 
 # Project context
 
-Pokemanager is a modular monorepo for a Pokémon card management application. The repository is expected to scale over time with multiple apps, packages, and infrastructure adapters.
+PokeLedger is a modular monorepo for a Pokémon card management application. The repository is expected to scale over time with multiple apps, packages, and infrastructure adapters.
 
 Consistency is essential because the same conventions must work across:
 

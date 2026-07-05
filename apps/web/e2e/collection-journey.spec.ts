@@ -4,7 +4,7 @@ function uniqueUser() {
   const id = Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
   return {
     name: "Treinador Teste",
-    email: `treinador-${id}@pokemanager.test`,
+    email: `treinador-${id}@pokeledger.test`,
     password: "pikachu123",
   };
 }

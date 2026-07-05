@@ -1,11 +1,11 @@
 ---
 name: ui-platform-and-design-system
-description: Define the frontend UI conventions, responsive behavior, component structure, and shared design-system expectations for Pokemanager.
+description: Define the frontend UI conventions, responsive behavior, component structure, and shared design-system expectations for PokeLedger.
 ---
 
 # Purpose
 
-This skill defines how the web UI should be built for Pokemanager. It covers component structure, responsive behavior, design-system usage, accessibility expectations, and how the UI should remain composable and maintainable.
+This skill defines how the web UI should be built for PokeLedger. It covers component structure, responsive behavior, design-system usage, accessibility expectations, and how the UI should remain composable and maintainable.
 
 # Activation criteria
 
@@ -18,7 +18,7 @@ Use this skill when:
 
 # Project context
 
-Pokemanager is a responsive web application intended for mobile browsers as well as larger screens. The UI should be simple, accessible, and consistent without overcomplicating the implementation.
+PokeLedger is a responsive web application intended for mobile browsers as well as larger screens. The UI should be simple, accessible, and consistent without overcomplicating the implementation.
 
 # Scope
 

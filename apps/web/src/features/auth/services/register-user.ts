@@ -1,4 +1,4 @@
-import type { RegisterUserInput } from "@pokemanager/domain";
+import type { RegisterUserInput } from "@pokeledger/domain";
 import { graphqlClient } from "@/lib/graphql-client";
 
 const REGISTER_MUTATION = /* GraphQL */ `
