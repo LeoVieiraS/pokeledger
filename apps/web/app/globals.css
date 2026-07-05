@@ -1,0 +1,17 @@
+@import "tailwindcss";
+@import "@pokemanager/config/theme.css";
+
+@source "../../../packages/ui/src/**/*.{ts,tsx}";
+
+body {
+  background-color: #f4f6f8;
+  color: var(--color-poke-ink-900);
+  font-family: var(--font-body);
+}
+
+@media (prefers-color-scheme: dark) {
+  body {
+    background-color: var(--color-poke-ink-900);
+    color: white;
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "name": "@pokemanager/config",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "main": "index.js",
+  "exports": {
+    "./tsconfig-base.json": "./tsconfig-base.json",
+    "./tsconfig-react.json": "./tsconfig-react.json",
+    "./eslint": "./eslint.js",
+    "./theme.css": "./theme.css"
+  },
+  "dependencies": {
+    "@eslint/js": "^9.17.0",
+    "eslint-config-prettier": "^9.1.0",
+    "typescript-eslint": "^8.19.0"
+  }
+}
