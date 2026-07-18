@@ -1,9 +1,16 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { decrementCard, incrementCard, type PortfolioSetDTO } from "../services/portfolio-queries";
+import {
+  decrementCard,
+  incrementCard,
+  type CardVariant,
+  type CardVariantInput,
+  type PortfolioSetDTO,
+} from "../services/portfolio-queries";
 
 function updatePortfolioCache(
   portfolio: PortfolioSetDTO | undefined,
   cardId: string,
+  variant: CardVariant,
   quantity: number,
 ): PortfolioSetDTO | undefined {
   if (!portfolio) {
@@ -13,7 +20,7 @@ function updatePortfolioCache(
   return {
     ...portfolio,
     cards: portfolio.cards.map((entry) =>
-      entry.card.id === cardId ? { ...entry, quantity } : entry,
+      entry.card.id === cardId && entry.variant === variant ? { ...entry, quantity } : entry,
     ),
   };
 }
@@ -27,21 +34,27 @@ export function useUpdateCardQuantity(setId: string) {
     queryClient.invalidateQueries({ queryKey: ["collections"] });
   }
 
+  function currentQuantity({ cardId, variant }: CardVariantInput): number {
+    const previous = queryClient.getQueryData<PortfolioSetDTO>(portfolioKey);
+    return (
+      previous?.cards.find((entry) => entry.card.id === cardId && entry.variant === variant)
+        ?.quantity ?? 0
+    );
+  }
+
   const increment = useMutation({
-    mutationFn: (cardId: string) => incrementCard(cardId),
-    onMutate: async (cardId: string) => {
+    mutationFn: (input: CardVariantInput) => incrementCard(input),
+    onMutate: async (input: CardVariantInput) => {
       await queryClient.cancelQueries({ queryKey: portfolioKey });
       const previous = queryClient.getQueryData<PortfolioSetDTO>(portfolioKey);
-      const currentQuantity =
-        previous?.cards.find((entry) => entry.card.id === cardId)?.quantity ?? 0;
 
       queryClient.setQueryData<PortfolioSetDTO>(portfolioKey, (data) =>
-        updatePortfolioCache(data, cardId, currentQuantity + 1),
+        updatePortfolioCache(data, input.cardId, input.variant, currentQuantity(input) + 1),
       );
 
       return { previous };
     },
-    onError: (_error, _cardId, context) => {
+    onError: (_error, _input, context) => {
       if (context?.previous) {
         queryClient.setQueryData(portfolioKey, context.previous);
       }
@@ -50,20 +63,23 @@ export function useUpdateCardQuantity(setId: string) {
   });
 
   const decrement = useMutation({
-    mutationFn: (cardId: string) => decrementCard(cardId),
-    onMutate: async (cardId: string) => {
+    mutationFn: (input: CardVariantInput) => decrementCard(input),
+    onMutate: async (input: CardVariantInput) => {
       await queryClient.cancelQueries({ queryKey: portfolioKey });
       const previous = queryClient.getQueryData<PortfolioSetDTO>(portfolioKey);
-      const currentQuantity =
-        previous?.cards.find((entry) => entry.card.id === cardId)?.quantity ?? 0;
 
       queryClient.setQueryData<PortfolioSetDTO>(portfolioKey, (data) =>
-        updatePortfolioCache(data, cardId, Math.max(0, currentQuantity - 1)),
+        updatePortfolioCache(
+          data,
+          input.cardId,
+          input.variant,
+          Math.max(0, currentQuantity(input) - 1),
+        ),
       );
 
       return { previous };
     },
-    onError: (_error, _cardId, context) => {
+    onError: (_error, _input, context) => {
       if (context?.previous) {
         queryClient.setQueryData(portfolioKey, context.previous);
       }

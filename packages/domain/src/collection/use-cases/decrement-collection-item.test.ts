@@ -11,6 +11,8 @@ const card: Card = {
   number: "1",
   name: "Bulbasaur",
   images: { small: "small.png", large: "large.png" },
+  rarity: "Common",
+  variants: ["NORMAL", "REVERSE_FOIL"],
 };
 
 function buildCardCatalogRepository(): CardCatalogRepository {
@@ -27,10 +29,10 @@ function buildCollectionRepository(initial = new Map<string, number>()): Collect
   const store = initial;
 
   return {
-    getQuantity: async (userId, cardId) => store.get(`${userId}:${cardId}`) ?? 0,
-    setQuantity: async (userId, cardId, quantity): Promise<CollectionItem> => {
-      store.set(`${userId}:${cardId}`, quantity);
-      return { userId, cardId, quantity };
+    getQuantity: async (userId, cardId, variant) => store.get(`${userId}:${cardId}:${variant}`) ?? 0,
+    setQuantity: async (userId, cardId, variant, quantity): Promise<CollectionItem> => {
+      store.set(`${userId}:${cardId}:${variant}`, quantity);
+      return { userId, cardId, variant, quantity };
     },
     listByUser: async () => [],
   };
@@ -38,10 +40,10 @@ function buildCollectionRepository(initial = new Map<string, number>()): Collect
 
 describe("DecrementCollectionItem", () => {
   it("decrements an owned quantity", async () => {
-    const collectionRepository = buildCollectionRepository(new Map([["user-1:card-1", 2]]));
+    const collectionRepository = buildCollectionRepository(new Map([["user-1:card-1:NORMAL", 2]]));
     const useCase = new DecrementCollectionItem(collectionRepository, buildCardCatalogRepository());
 
-    const result = await useCase.execute({ userId: "user-1", cardId: "card-1" });
+    const result = await useCase.execute({ userId: "user-1", cardId: "card-1", variant: "NORMAL" });
 
     expect(result.quantity).toBe(1);
   });
@@ -52,7 +54,7 @@ describe("DecrementCollectionItem", () => {
       buildCardCatalogRepository(),
     );
 
-    const result = await useCase.execute({ userId: "user-1", cardId: "card-1" });
+    const result = await useCase.execute({ userId: "user-1", cardId: "card-1", variant: "NORMAL" });
 
     expect(result.quantity).toBe(0);
   });

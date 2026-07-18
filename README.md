@@ -36,6 +36,26 @@ Acesse http://localhost:3000 — crie uma conta em `/register`.
 - `yarn workspace web exec playwright test` — testes end-to-end (Playwright)
 - `yarn workspace @pokeledger/database run db:seed` — resincroniza os sets/cartas mais
   recentes da Pokémon TCG API (padrão: 8 sets mais recentes, ajustável via `SEED_SET_COUNT`)
+- `SEED_ALL_SETS=true yarn workspace @pokeledger/database run db:seed` — backfill histórico:
+  importa **todas** as coleções disponíveis (pula as que já existem). Demora alguns minutos.
+- `yarn workspace @pokeledger/database run db:repair-variants` — corrige posses cuja versão
+  (foil) não existe mais nas variants derivadas da carta, remapeando para uma versão válida
+  (idempotente). Rode após mudanças na regra de variants ou na raridade das cartas.
+
+## Atualização automática do catálogo
+
+Sets novos são importados automaticamente por um cron diário na Vercel
+(`apps/web/vercel.json` → `GET /api/cron/sync-catalog`, 06:00 UTC). A rota chama `syncCatalog()`
+(em `packages/database/src/pokemon-tcg/sync-catalog.ts`), que verifica os sets mais recentes e só
+baixa as cartas de sets ainda ausentes — barato quase todo dia, importando de fato só quando sai um
+set novo. A rota exige `Authorization: Bearer $CRON_SECRET` (a Vercel injeta esse header quando a env
+`CRON_SECRET` está definida). Rode manualmente com:
+
+```bash
+curl -H "Authorization: Bearer $CRON_SECRET" https://SEU_APP/api/cron/sync-catalog
+```
+
+> Deploy na Vercel: defina o **Root Directory** do projeto como `apps/web` (onde fica o `vercel.json`).
 
 ## Estrutura
 

@@ -33,9 +33,14 @@ export function PortfolioDetailView({ setId }: PortfolioDetailViewProps) {
     );
   }
 
-  const isUpdatingCard = (cardId: string) =>
-    (increment.isPending && increment.variables === cardId) ||
-    (decrement.isPending && decrement.variables === cardId);
+  const isUpdatingCard = (cardId: string, variant: string) => {
+    const matches = (variables?: { cardId: string; variant: string }) =>
+      variables?.cardId === cardId && variables.variant === variant;
+    return (
+      (increment.isPending && matches(increment.variables)) ||
+      (decrement.isPending && matches(decrement.variables))
+    );
+  };
 
   return (
     <div className="flex flex-col gap-6">
@@ -54,12 +59,12 @@ export function PortfolioDetailView({ setId }: PortfolioDetailViewProps) {
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
         {data.cards.map((entry) => (
           <PortfolioCardTile
-            key={entry.card.id}
+            key={`${entry.card.id}:${entry.variant}`}
             entry={entry}
             onZoom={setZoomedEntry}
-            onIncrement={(cardId) => increment.mutate(cardId)}
-            onDecrement={(cardId) => decrement.mutate(cardId)}
-            isUpdating={isUpdatingCard(entry.card.id)}
+            onIncrement={(cardId, variant) => increment.mutate({ cardId, variant })}
+            onDecrement={(cardId, variant) => decrement.mutate({ cardId, variant })}
+            isUpdating={isUpdatingCard(entry.card.id, entry.variant)}
           />
         ))}
       </div>

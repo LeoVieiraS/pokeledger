@@ -5,6 +5,6 @@ export { Select, type SelectProps } from "./primitives/select";
 export { Badge, type BadgeProps } from "./primitives/badge";
 export { StatTile, type StatTileProps } from "./primitives/stat-tile";
 export { ProgressMeter, type ProgressMeterProps } from "./primitives/progress-meter";
-export { CardFrame, type CardFrameProps } from "./primitives/card-frame";
+export { CardFrame, type CardFrameProps, type CardSheen } from "./primitives/card-frame";
 export { Modal, type ModalProps } from "./primitives/modal";
 export { cn } from "./cn";

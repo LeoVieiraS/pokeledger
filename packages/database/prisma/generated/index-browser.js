@@ -145,6 +145,7 @@ exports.Prisma.CardScalarFieldEnum = {
   setId: 'setId',
   number: 'number',
   name: 'name',
+  rarity: 'rarity',
   smallImageUrl: 'smallImageUrl',
   largeImageUrl: 'largeImageUrl'
 };
@@ -153,6 +154,7 @@ exports.Prisma.CollectionItemScalarFieldEnum = {
   id: 'id',
   userId: 'userId',
   cardId: 'cardId',
+  variant: 'variant',
   quantity: 'quantity'
 };
 

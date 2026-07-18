@@ -14,7 +14,8 @@
     "db:generate": "prisma generate",
     "db:migrate": "prisma migrate dev",
     "db:migrate:deploy": "prisma migrate deploy",
-    "db:seed": "tsx --env-file=../../.env src/pokemon-tcg/seed.ts"
+    "db:seed": "tsx --env-file=../../.env src/pokemon-tcg/seed.ts",
+    "db:repair-variants": "tsx --env-file=../../.env src/maintenance/repair-orphan-variants.cli.ts"
   },
   "dependencies": {
     "@pokeledger/domain": "workspace:*",

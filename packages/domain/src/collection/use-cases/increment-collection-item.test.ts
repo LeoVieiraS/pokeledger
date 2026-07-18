@@ -12,6 +12,8 @@ const card: Card = {
   number: "1",
   name: "Bulbasaur",
   images: { small: "small.png", large: "large.png" },
+  rarity: "Common",
+  variants: ["NORMAL", "REVERSE_FOIL"],
 };
 
 function buildCardCatalogRepository(cards: Card[] = [card]): CardCatalogRepository {
@@ -28,10 +30,10 @@ function buildCollectionRepository(initial = new Map<string, number>()): Collect
   const store = initial;
 
   return {
-    getQuantity: async (userId, cardId) => store.get(`${userId}:${cardId}`) ?? 0,
-    setQuantity: async (userId, cardId, quantity): Promise<CollectionItem> => {
-      store.set(`${userId}:${cardId}`, quantity);
-      return { userId, cardId, quantity };
+    getQuantity: async (userId, cardId, variant) => store.get(`${userId}:${cardId}:${variant}`) ?? 0,
+    setQuantity: async (userId, cardId, variant, quantity): Promise<CollectionItem> => {
+      store.set(`${userId}:${cardId}:${variant}`, quantity);
+      return { userId, cardId, variant, quantity };
     },
     listByUser: async () => [],
   };
@@ -44,16 +46,22 @@ describe("IncrementCollectionItem", () => {
       buildCardCatalogRepository(),
     );
 
-    const result = await useCase.execute({ userId: "user-1", cardId: "card-1" });
+    const result = await useCase.execute({ userId: "user-1", cardId: "card-1", variant: "NORMAL" });
 
     expect(result.quantity).toBe(1);
   });
 
-  it("increments an existing quantity", async () => {
-    const collectionRepository = buildCollectionRepository(new Map([["user-1:card-1", 3]]));
+  it("increments an existing quantity for the given variant", async () => {
+    const collectionRepository = buildCollectionRepository(
+      new Map([["user-1:card-1:REVERSE_FOIL", 3]]),
+    );
     const useCase = new IncrementCollectionItem(collectionRepository, buildCardCatalogRepository());
 
-    const result = await useCase.execute({ userId: "user-1", cardId: "card-1" });
+    const result = await useCase.execute({
+      userId: "user-1",
+      cardId: "card-1",
+      variant: "REVERSE_FOIL",
+    });
 
     expect(result.quantity).toBe(4);
   });
@@ -64,8 +72,19 @@ describe("IncrementCollectionItem", () => {
       buildCardCatalogRepository([]),
     );
 
-    await expect(useCase.execute({ userId: "user-1", cardId: "missing" })).rejects.toThrow(
-      NotFoundError,
+    await expect(
+      useCase.execute({ userId: "user-1", cardId: "missing", variant: "NORMAL" }),
+    ).rejects.toThrow(NotFoundError);
+  });
+
+  it("throws when the variant is unavailable for the card", async () => {
+    const useCase = new IncrementCollectionItem(
+      buildCollectionRepository(),
+      buildCardCatalogRepository(),
     );
+
+    await expect(
+      useCase.execute({ userId: "user-1", cardId: "card-1", variant: "FOIL" }),
+    ).rejects.toThrow(NotFoundError);
   });
 });

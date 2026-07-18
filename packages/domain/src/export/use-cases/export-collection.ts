@@ -25,21 +25,24 @@ export class ExportCollection {
     }
 
     const setsById = new Map<string, CardSet>(sets.map((set) => [set.id, set]));
-    const quantityByCardId = new Map(items.map((item) => [item.cardId, item.quantity]));
+    // Exportação é por carta (não por versão): a carta é "possuída" se qualquer versão tem quantidade.
+    const ownedCardIds = new Set(
+      items.filter((item) => item.quantity > 0).map((item) => item.cardId),
+    );
 
     return [...cards]
       .sort(sortByCollectionThenNumber(setsById))
-      .map((card) => this.toRow(card, setsById, quantityByCardId))
+      .map((card) => this.toRow(card, setsById, ownedCardIds))
       .filter((row) => matchesScope(row, input.scope));
   }
 
   private toRow(
     card: Card,
     setsById: Map<string, CardSet>,
-    quantityByCardId: Map<string, number>,
+    ownedCardIds: ReadonlySet<string>,
   ): ExportRow {
     const set = setsById.get(card.setId);
-    const owned = (quantityByCardId.get(card.id) ?? 0) > 0;
+    const owned = ownedCardIds.has(card.id);
 
     return {
       collectionName: set?.name ?? "Desconhecida",

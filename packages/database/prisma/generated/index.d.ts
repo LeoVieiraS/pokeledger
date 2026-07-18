@@ -3454,6 +3454,7 @@ export namespace Prisma {
     setId: string | null
     number: string | null
     name: string | null
+    rarity: string | null
     smallImageUrl: string | null
     largeImageUrl: string | null
   }
@@ -3463,6 +3464,7 @@ export namespace Prisma {
     setId: string | null
     number: string | null
     name: string | null
+    rarity: string | null
     smallImageUrl: string | null
     largeImageUrl: string | null
   }
@@ -3472,6 +3474,7 @@ export namespace Prisma {
     setId: number
     number: number
     name: number
+    rarity: number
     smallImageUrl: number
     largeImageUrl: number
     _all: number
@@ -3483,6 +3486,7 @@ export namespace Prisma {
     setId?: true
     number?: true
     name?: true
+    rarity?: true
     smallImageUrl?: true
     largeImageUrl?: true
   }
@@ -3492,6 +3496,7 @@ export namespace Prisma {
     setId?: true
     number?: true
     name?: true
+    rarity?: true
     smallImageUrl?: true
     largeImageUrl?: true
   }
@@ -3501,6 +3506,7 @@ export namespace Prisma {
     setId?: true
     number?: true
     name?: true
+    rarity?: true
     smallImageUrl?: true
     largeImageUrl?: true
     _all?: true
@@ -3583,6 +3589,7 @@ export namespace Prisma {
     setId: string
     number: string
     name: string
+    rarity: string | null
     smallImageUrl: string
     largeImageUrl: string
     _count: CardCountAggregateOutputType | null
@@ -3609,6 +3616,7 @@ export namespace Prisma {
     setId?: boolean
     number?: boolean
     name?: boolean
+    rarity?: boolean
     smallImageUrl?: boolean
     largeImageUrl?: boolean
     set?: boolean | CardSetDefaultArgs<ExtArgs>
@@ -3621,6 +3629,7 @@ export namespace Prisma {
     setId?: boolean
     number?: boolean
     name?: boolean
+    rarity?: boolean
     smallImageUrl?: boolean
     largeImageUrl?: boolean
     set?: boolean | CardSetDefaultArgs<ExtArgs>
@@ -3631,6 +3640,7 @@ export namespace Prisma {
     setId?: boolean
     number?: boolean
     name?: boolean
+    rarity?: boolean
     smallImageUrl?: boolean
     largeImageUrl?: boolean
     set?: boolean | CardSetDefaultArgs<ExtArgs>
@@ -3641,11 +3651,12 @@ export namespace Prisma {
     setId?: boolean
     number?: boolean
     name?: boolean
+    rarity?: boolean
     smallImageUrl?: boolean
     largeImageUrl?: boolean
   }
 
-  export type CardOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "setId" | "number" | "name" | "smallImageUrl" | "largeImageUrl", ExtArgs["result"]["card"]>
+  export type CardOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "setId" | "number" | "name" | "rarity" | "smallImageUrl" | "largeImageUrl", ExtArgs["result"]["card"]>
   export type CardInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     set?: boolean | CardSetDefaultArgs<ExtArgs>
     collectionItems?: boolean | Card$collectionItemsArgs<ExtArgs>
@@ -3669,6 +3680,7 @@ export namespace Prisma {
       setId: string
       number: string
       name: string
+      rarity: string | null
       smallImageUrl: string
       largeImageUrl: string
     }, ExtArgs["result"]["card"]>
@@ -4100,6 +4112,7 @@ export namespace Prisma {
     readonly setId: FieldRef<"Card", 'String'>
     readonly number: FieldRef<"Card", 'String'>
     readonly name: FieldRef<"Card", 'String'>
+    readonly rarity: FieldRef<"Card", 'String'>
     readonly smallImageUrl: FieldRef<"Card", 'String'>
     readonly largeImageUrl: FieldRef<"Card", 'String'>
   }
@@ -4564,6 +4577,7 @@ export namespace Prisma {
     id: string | null
     userId: string | null
     cardId: string | null
+    variant: string | null
     quantity: number | null
   }
 
@@ -4571,6 +4585,7 @@ export namespace Prisma {
     id: string | null
     userId: string | null
     cardId: string | null
+    variant: string | null
     quantity: number | null
   }
 
@@ -4578,6 +4593,7 @@ export namespace Prisma {
     id: number
     userId: number
     cardId: number
+    variant: number
     quantity: number
     _all: number
   }
@@ -4595,6 +4611,7 @@ export namespace Prisma {
     id?: true
     userId?: true
     cardId?: true
+    variant?: true
     quantity?: true
   }
 
@@ -4602,6 +4619,7 @@ export namespace Prisma {
     id?: true
     userId?: true
     cardId?: true
+    variant?: true
     quantity?: true
   }
 
@@ -4609,6 +4627,7 @@ export namespace Prisma {
     id?: true
     userId?: true
     cardId?: true
+    variant?: true
     quantity?: true
     _all?: true
   }
@@ -4703,6 +4722,7 @@ export namespace Prisma {
     id: string
     userId: string
     cardId: string
+    variant: string
     quantity: number
     _count: CollectionItemCountAggregateOutputType | null
     _avg: CollectionItemAvgAggregateOutputType | null
@@ -4729,6 +4749,7 @@ export namespace Prisma {
     id?: boolean
     userId?: boolean
     cardId?: boolean
+    variant?: boolean
     quantity?: boolean
     user?: boolean | UserDefaultArgs<ExtArgs>
     card?: boolean | CardDefaultArgs<ExtArgs>
@@ -4738,6 +4759,7 @@ export namespace Prisma {
     id?: boolean
     userId?: boolean
     cardId?: boolean
+    variant?: boolean
     quantity?: boolean
     user?: boolean | UserDefaultArgs<ExtArgs>
     card?: boolean | CardDefaultArgs<ExtArgs>
@@ -4747,6 +4769,7 @@ export namespace Prisma {
     id?: boolean
     userId?: boolean
     cardId?: boolean
+    variant?: boolean
     quantity?: boolean
     user?: boolean | UserDefaultArgs<ExtArgs>
     card?: boolean | CardDefaultArgs<ExtArgs>
@@ -4756,10 +4779,11 @@ export namespace Prisma {
     id?: boolean
     userId?: boolean
     cardId?: boolean
+    variant?: boolean
     quantity?: boolean
   }
 
-  export type CollectionItemOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "userId" | "cardId" | "quantity", ExtArgs["result"]["collectionItem"]>
+  export type CollectionItemOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "userId" | "cardId" | "variant" | "quantity", ExtArgs["result"]["collectionItem"]>
   export type CollectionItemInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     user?: boolean | UserDefaultArgs<ExtArgs>
     card?: boolean | CardDefaultArgs<ExtArgs>
@@ -4783,6 +4807,7 @@ export namespace Prisma {
       id: string
       userId: string
       cardId: string
+      variant: string
       quantity: number
     }, ExtArgs["result"]["collectionItem"]>
     composites: {}
@@ -5212,6 +5237,7 @@ export namespace Prisma {
     readonly id: FieldRef<"CollectionItem", 'String'>
     readonly userId: FieldRef<"CollectionItem", 'String'>
     readonly cardId: FieldRef<"CollectionItem", 'String'>
+    readonly variant: FieldRef<"CollectionItem", 'String'>
     readonly quantity: FieldRef<"CollectionItem", 'Int'>
   }
     
@@ -5671,6 +5697,7 @@ export namespace Prisma {
     setId: 'setId',
     number: 'number',
     name: 'name',
+    rarity: 'rarity',
     smallImageUrl: 'smallImageUrl',
     largeImageUrl: 'largeImageUrl'
   };
@@ -5682,6 +5709,7 @@ export namespace Prisma {
     id: 'id',
     userId: 'userId',
     cardId: 'cardId',
+    variant: 'variant',
     quantity: 'quantity'
   };
 
@@ -5911,6 +5939,7 @@ export namespace Prisma {
     setId?: StringFilter<"Card"> | string
     number?: StringFilter<"Card"> | string
     name?: StringFilter<"Card"> | string
+    rarity?: StringNullableFilter<"Card"> | string | null
     smallImageUrl?: StringFilter<"Card"> | string
     largeImageUrl?: StringFilter<"Card"> | string
     set?: XOR<CardSetScalarRelationFilter, CardSetWhereInput>
@@ -5922,6 +5951,7 @@ export namespace Prisma {
     setId?: SortOrder
     number?: SortOrder
     name?: SortOrder
+    rarity?: SortOrderInput | SortOrder
     smallImageUrl?: SortOrder
     largeImageUrl?: SortOrder
     set?: CardSetOrderByWithRelationInput
@@ -5936,6 +5966,7 @@ export namespace Prisma {
     setId?: StringFilter<"Card"> | string
     number?: StringFilter<"Card"> | string
     name?: StringFilter<"Card"> | string
+    rarity?: StringNullableFilter<"Card"> | string | null
     smallImageUrl?: StringFilter<"Card"> | string
     largeImageUrl?: StringFilter<"Card"> | string
     set?: XOR<CardSetScalarRelationFilter, CardSetWhereInput>
@@ -5947,6 +5978,7 @@ export namespace Prisma {
     setId?: SortOrder
     number?: SortOrder
     name?: SortOrder
+    rarity?: SortOrderInput | SortOrder
     smallImageUrl?: SortOrder
     largeImageUrl?: SortOrder
     _count?: CardCountOrderByAggregateInput
@@ -5962,6 +5994,7 @@ export namespace Prisma {
     setId?: StringWithAggregatesFilter<"Card"> | string
     number?: StringWithAggregatesFilter<"Card"> | string
     name?: StringWithAggregatesFilter<"Card"> | string
+    rarity?: StringNullableWithAggregatesFilter<"Card"> | string | null
     smallImageUrl?: StringWithAggregatesFilter<"Card"> | string
     largeImageUrl?: StringWithAggregatesFilter<"Card"> | string
   }
@@ -5973,6 +6006,7 @@ export namespace Prisma {
     id?: StringFilter<"CollectionItem"> | string
     userId?: StringFilter<"CollectionItem"> | string
     cardId?: StringFilter<"CollectionItem"> | string
+    variant?: StringFilter<"CollectionItem"> | string
     quantity?: IntFilter<"CollectionItem"> | number
     user?: XOR<UserScalarRelationFilter, UserWhereInput>
     card?: XOR<CardScalarRelationFilter, CardWhereInput>
@@ -5982,6 +6016,7 @@ export namespace Prisma {
     id?: SortOrder
     userId?: SortOrder
     cardId?: SortOrder
+    variant?: SortOrder
     quantity?: SortOrder
     user?: UserOrderByWithRelationInput
     card?: CardOrderByWithRelationInput
@@ -5989,21 +6024,23 @@ export namespace Prisma {
 
   export type CollectionItemWhereUniqueInput = Prisma.AtLeast<{
     id?: string
-    userId_cardId?: CollectionItemUserIdCardIdCompoundUniqueInput
+    userId_cardId_variant?: CollectionItemUserIdCardIdVariantCompoundUniqueInput
     AND?: CollectionItemWhereInput | CollectionItemWhereInput[]
     OR?: CollectionItemWhereInput[]
     NOT?: CollectionItemWhereInput | CollectionItemWhereInput[]
     userId?: StringFilter<"CollectionItem"> | string
     cardId?: StringFilter<"CollectionItem"> | string
+    variant?: StringFilter<"CollectionItem"> | string
     quantity?: IntFilter<"CollectionItem"> | number
     user?: XOR<UserScalarRelationFilter, UserWhereInput>
     card?: XOR<CardScalarRelationFilter, CardWhereInput>
-  }, "id" | "userId_cardId">
+  }, "id" | "userId_cardId_variant">
 
   export type CollectionItemOrderByWithAggregationInput = {
     id?: SortOrder
     userId?: SortOrder
     cardId?: SortOrder
+    variant?: SortOrder
     quantity?: SortOrder
     _count?: CollectionItemCountOrderByAggregateInput
     _avg?: CollectionItemAvgOrderByAggregateInput
@@ -6019,6 +6056,7 @@ export namespace Prisma {
     id?: StringWithAggregatesFilter<"CollectionItem"> | string
     userId?: StringWithAggregatesFilter<"CollectionItem"> | string
     cardId?: StringWithAggregatesFilter<"CollectionItem"> | string
+    variant?: StringWithAggregatesFilter<"CollectionItem"> | string
     quantity?: IntWithAggregatesFilter<"CollectionItem"> | number
   }
 
@@ -6167,6 +6205,7 @@ export namespace Prisma {
     id: string
     number: string
     name: string
+    rarity?: string | null
     smallImageUrl: string
     largeImageUrl: string
     set: CardSetCreateNestedOneWithoutCardsInput
@@ -6178,6 +6217,7 @@ export namespace Prisma {
     setId: string
     number: string
     name: string
+    rarity?: string | null
     smallImageUrl: string
     largeImageUrl: string
     collectionItems?: CollectionItemUncheckedCreateNestedManyWithoutCardInput
@@ -6187,6 +6227,7 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     number?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
+    rarity?: NullableStringFieldUpdateOperationsInput | string | null
     smallImageUrl?: StringFieldUpdateOperationsInput | string
     largeImageUrl?: StringFieldUpdateOperationsInput | string
     set?: CardSetUpdateOneRequiredWithoutCardsNestedInput
@@ -6198,6 +6239,7 @@ export namespace Prisma {
     setId?: StringFieldUpdateOperationsInput | string
     number?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
+    rarity?: NullableStringFieldUpdateOperationsInput | string | null
     smallImageUrl?: StringFieldUpdateOperationsInput | string
     largeImageUrl?: StringFieldUpdateOperationsInput | string
     collectionItems?: CollectionItemUncheckedUpdateManyWithoutCardNestedInput
@@ -6208,6 +6250,7 @@ export namespace Prisma {
     setId: string
     number: string
     name: string
+    rarity?: string | null
     smallImageUrl: string
     largeImageUrl: string
   }
@@ -6216,6 +6259,7 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     number?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
+    rarity?: NullableStringFieldUpdateOperationsInput | string | null
     smallImageUrl?: StringFieldUpdateOperationsInput | string
     largeImageUrl?: StringFieldUpdateOperationsInput | string
   }
@@ -6225,12 +6269,14 @@ export namespace Prisma {
     setId?: StringFieldUpdateOperationsInput | string
     number?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
+    rarity?: NullableStringFieldUpdateOperationsInput | string | null
     smallImageUrl?: StringFieldUpdateOperationsInput | string
     largeImageUrl?: StringFieldUpdateOperationsInput | string
   }
 
   export type CollectionItemCreateInput = {
     id?: string
+    variant?: string
     quantity?: number
     user: UserCreateNestedOneWithoutCollectionItemsInput
     card: CardCreateNestedOneWithoutCollectionItemsInput
@@ -6240,11 +6286,13 @@ export namespace Prisma {
     id?: string
     userId: string
     cardId: string
+    variant?: string
     quantity?: number
   }
 
   export type CollectionItemUpdateInput = {
     id?: StringFieldUpdateOperationsInput | string
+    variant?: StringFieldUpdateOperationsInput | string
     quantity?: IntFieldUpdateOperationsInput | number
     user?: UserUpdateOneRequiredWithoutCollectionItemsNestedInput
     card?: CardUpdateOneRequiredWithoutCollectionItemsNestedInput
@@ -6254,6 +6302,7 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     userId?: StringFieldUpdateOperationsInput | string
     cardId?: StringFieldUpdateOperationsInput | string
+    variant?: StringFieldUpdateOperationsInput | string
     quantity?: IntFieldUpdateOperationsInput | number
   }
 
@@ -6261,11 +6310,13 @@ export namespace Prisma {
     id?: string
     userId: string
     cardId: string
+    variant?: string
     quantity?: number
   }
 
   export type CollectionItemUpdateManyMutationInput = {
     id?: StringFieldUpdateOperationsInput | string
+    variant?: StringFieldUpdateOperationsInput | string
     quantity?: IntFieldUpdateOperationsInput | number
   }
 
@@ -6273,6 +6324,7 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     userId?: StringFieldUpdateOperationsInput | string
     cardId?: StringFieldUpdateOperationsInput | string
+    variant?: StringFieldUpdateOperationsInput | string
     quantity?: IntFieldUpdateOperationsInput | number
   }
 
@@ -6494,6 +6546,7 @@ export namespace Prisma {
     setId?: SortOrder
     number?: SortOrder
     name?: SortOrder
+    rarity?: SortOrder
     smallImageUrl?: SortOrder
     largeImageUrl?: SortOrder
   }
@@ -6503,6 +6556,7 @@ export namespace Prisma {
     setId?: SortOrder
     number?: SortOrder
     name?: SortOrder
+    rarity?: SortOrder
     smallImageUrl?: SortOrder
     largeImageUrl?: SortOrder
   }
@@ -6512,6 +6566,7 @@ export namespace Prisma {
     setId?: SortOrder
     number?: SortOrder
     name?: SortOrder
+    rarity?: SortOrder
     smallImageUrl?: SortOrder
     largeImageUrl?: SortOrder
   }
@@ -6526,15 +6581,17 @@ export namespace Prisma {
     isNot?: CardWhereInput
   }
 
-  export type CollectionItemUserIdCardIdCompoundUniqueInput = {
+  export type CollectionItemUserIdCardIdVariantCompoundUniqueInput = {
     userId: string
     cardId: string
+    variant: string
   }
 
   export type CollectionItemCountOrderByAggregateInput = {
     id?: SortOrder
     userId?: SortOrder
     cardId?: SortOrder
+    variant?: SortOrder
     quantity?: SortOrder
   }
 
@@ -6546,6 +6603,7 @@ export namespace Prisma {
     id?: SortOrder
     userId?: SortOrder
     cardId?: SortOrder
+    variant?: SortOrder
     quantity?: SortOrder
   }
 
@@ -6553,6 +6611,7 @@ export namespace Prisma {
     id?: SortOrder
     userId?: SortOrder
     cardId?: SortOrder
+    variant?: SortOrder
     quantity?: SortOrder
   }
 
@@ -6886,6 +6945,7 @@ export namespace Prisma {
 
   export type CollectionItemCreateWithoutUserInput = {
     id?: string
+    variant?: string
     quantity?: number
     card: CardCreateNestedOneWithoutCollectionItemsInput
   }
@@ -6893,6 +6953,7 @@ export namespace Prisma {
   export type CollectionItemUncheckedCreateWithoutUserInput = {
     id?: string
     cardId: string
+    variant?: string
     quantity?: number
   }
 
@@ -6929,6 +6990,7 @@ export namespace Prisma {
     id?: StringFilter<"CollectionItem"> | string
     userId?: StringFilter<"CollectionItem"> | string
     cardId?: StringFilter<"CollectionItem"> | string
+    variant?: StringFilter<"CollectionItem"> | string
     quantity?: IntFilter<"CollectionItem"> | number
   }
 
@@ -6936,6 +6998,7 @@ export namespace Prisma {
     id: string
     number: string
     name: string
+    rarity?: string | null
     smallImageUrl: string
     largeImageUrl: string
     collectionItems?: CollectionItemCreateNestedManyWithoutCardInput
@@ -6945,6 +7008,7 @@ export namespace Prisma {
     id: string
     number: string
     name: string
+    rarity?: string | null
     smallImageUrl: string
     largeImageUrl: string
     collectionItems?: CollectionItemUncheckedCreateNestedManyWithoutCardInput
@@ -6984,6 +7048,7 @@ export namespace Prisma {
     setId?: StringFilter<"Card"> | string
     number?: StringFilter<"Card"> | string
     name?: StringFilter<"Card"> | string
+    rarity?: StringNullableFilter<"Card"> | string | null
     smallImageUrl?: StringFilter<"Card"> | string
     largeImageUrl?: StringFilter<"Card"> | string
   }
@@ -7017,6 +7082,7 @@ export namespace Prisma {
 
   export type CollectionItemCreateWithoutCardInput = {
     id?: string
+    variant?: string
     quantity?: number
     user: UserCreateNestedOneWithoutCollectionItemsInput
   }
@@ -7024,6 +7090,7 @@ export namespace Prisma {
   export type CollectionItemUncheckedCreateWithoutCardInput = {
     id?: string
     userId: string
+    variant?: string
     quantity?: number
   }
 
@@ -7111,6 +7178,7 @@ export namespace Prisma {
     id: string
     number: string
     name: string
+    rarity?: string | null
     smallImageUrl: string
     largeImageUrl: string
     set: CardSetCreateNestedOneWithoutCardsInput
@@ -7121,6 +7189,7 @@ export namespace Prisma {
     setId: string
     number: string
     name: string
+    rarity?: string | null
     smallImageUrl: string
     largeImageUrl: string
   }
@@ -7172,6 +7241,7 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     number?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
+    rarity?: NullableStringFieldUpdateOperationsInput | string | null
     smallImageUrl?: StringFieldUpdateOperationsInput | string
     largeImageUrl?: StringFieldUpdateOperationsInput | string
     set?: CardSetUpdateOneRequiredWithoutCardsNestedInput
@@ -7182,6 +7252,7 @@ export namespace Prisma {
     setId?: StringFieldUpdateOperationsInput | string
     number?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
+    rarity?: NullableStringFieldUpdateOperationsInput | string | null
     smallImageUrl?: StringFieldUpdateOperationsInput | string
     largeImageUrl?: StringFieldUpdateOperationsInput | string
   }
@@ -7189,11 +7260,13 @@ export namespace Prisma {
   export type CollectionItemCreateManyUserInput = {
     id?: string
     cardId: string
+    variant?: string
     quantity?: number
   }
 
   export type CollectionItemUpdateWithoutUserInput = {
     id?: StringFieldUpdateOperationsInput | string
+    variant?: StringFieldUpdateOperationsInput | string
     quantity?: IntFieldUpdateOperationsInput | number
     card?: CardUpdateOneRequiredWithoutCollectionItemsNestedInput
   }
@@ -7201,12 +7274,14 @@ export namespace Prisma {
   export type CollectionItemUncheckedUpdateWithoutUserInput = {
     id?: StringFieldUpdateOperationsInput | string
     cardId?: StringFieldUpdateOperationsInput | string
+    variant?: StringFieldUpdateOperationsInput | string
     quantity?: IntFieldUpdateOperationsInput | number
   }
 
   export type CollectionItemUncheckedUpdateManyWithoutUserInput = {
     id?: StringFieldUpdateOperationsInput | string
     cardId?: StringFieldUpdateOperationsInput | string
+    variant?: StringFieldUpdateOperationsInput | string
     quantity?: IntFieldUpdateOperationsInput | number
   }
 
@@ -7214,6 +7289,7 @@ export namespace Prisma {
     id: string
     number: string
     name: string
+    rarity?: string | null
     smallImageUrl: string
     largeImageUrl: string
   }
@@ -7222,6 +7298,7 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     number?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
+    rarity?: NullableStringFieldUpdateOperationsInput | string | null
     smallImageUrl?: StringFieldUpdateOperationsInput | string
     largeImageUrl?: StringFieldUpdateOperationsInput | string
     collectionItems?: CollectionItemUpdateManyWithoutCardNestedInput
@@ -7231,6 +7308,7 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     number?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
+    rarity?: NullableStringFieldUpdateOperationsInput | string | null
     smallImageUrl?: StringFieldUpdateOperationsInput | string
     largeImageUrl?: StringFieldUpdateOperationsInput | string
     collectionItems?: CollectionItemUncheckedUpdateManyWithoutCardNestedInput
@@ -7240,6 +7318,7 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     number?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
+    rarity?: NullableStringFieldUpdateOperationsInput | string | null
     smallImageUrl?: StringFieldUpdateOperationsInput | string
     largeImageUrl?: StringFieldUpdateOperationsInput | string
   }
@@ -7247,11 +7326,13 @@ export namespace Prisma {
   export type CollectionItemCreateManyCardInput = {
     id?: string
     userId: string
+    variant?: string
     quantity?: number
   }
 
   export type CollectionItemUpdateWithoutCardInput = {
     id?: StringFieldUpdateOperationsInput | string
+    variant?: StringFieldUpdateOperationsInput | string
     quantity?: IntFieldUpdateOperationsInput | number
     user?: UserUpdateOneRequiredWithoutCollectionItemsNestedInput
   }
@@ -7259,12 +7340,14 @@ export namespace Prisma {
   export type CollectionItemUncheckedUpdateWithoutCardInput = {
     id?: StringFieldUpdateOperationsInput | string
     userId?: StringFieldUpdateOperationsInput | string
+    variant?: StringFieldUpdateOperationsInput | string
     quantity?: IntFieldUpdateOperationsInput | number
   }
 
   export type CollectionItemUncheckedUpdateManyWithoutCardInput = {
     id?: StringFieldUpdateOperationsInput | string
     userId?: StringFieldUpdateOperationsInput | string
+    variant?: StringFieldUpdateOperationsInput | string
     quantity?: IntFieldUpdateOperationsInput | number
   }
 

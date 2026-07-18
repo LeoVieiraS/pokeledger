@@ -17,8 +17,24 @@ const set: CardSet = {
 };
 
 const cards: Card[] = [
-  { id: "card-1", setId: "set-1", number: "1", name: "Bulbasaur", images: { small: "", large: "" } },
-  { id: "card-2", setId: "set-1", number: "2", name: "Ivysaur", images: { small: "", large: "" } },
+  {
+    id: "card-1",
+    setId: "set-1",
+    number: "1",
+    name: "Bulbasaur",
+    images: { small: "", large: "" },
+    rarity: "Common",
+    variants: ["NORMAL", "REVERSE_FOIL"],
+  },
+  {
+    id: "card-2",
+    setId: "set-1",
+    number: "2",
+    name: "Ivysaur",
+    images: { small: "", large: "" },
+    rarity: "Common",
+    variants: ["NORMAL", "REVERSE_FOIL"],
+  },
 ];
 
 function buildCardCatalogRepository(): CardCatalogRepository {
@@ -34,8 +50,15 @@ function buildCardCatalogRepository(): CardCatalogRepository {
 function buildCollectionRepository(): CollectionRepository {
   return {
     getQuantity: async () => 0,
-    setQuantity: async (userId, cardId, quantity) => ({ userId, cardId, quantity }),
-    listByUser: async () => [{ userId: "user-1", cardId: "card-1", quantity: 2 }],
+    setQuantity: async (userId, cardId, variant, quantity) => ({
+      userId,
+      cardId,
+      variant,
+      quantity,
+    }),
+    listByUser: async () => [
+      { userId: "user-1", cardId: "card-1", variant: "REVERSE_FOIL", quantity: 2 },
+    ],
   };
 }
 

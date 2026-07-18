@@ -8,8 +8,8 @@ export const typeDefs = /* GraphQL */ `
 
   type Mutation {
     register(input: RegisterInput!): AuthPayload!
-    incrementCard(cardId: ID!): CollectionItem!
-    decrementCard(cardId: ID!): CollectionItem!
+    incrementCard(cardId: ID!, variant: String!): CollectionItem!
+    decrementCard(cardId: ID!, variant: String!): CollectionItem!
   }
 
   type User {
@@ -34,6 +34,7 @@ export const typeDefs = /* GraphQL */ `
     series: String!
     releaseDate: String!
     printedTotal: Int!
+    ptcgoCode: String
     logoUrl: String!
     symbolUrl: String!
   }
@@ -43,6 +44,8 @@ export const typeDefs = /* GraphQL */ `
     setId: ID!
     number: String!
     name: String!
+    rarity: String
+    variants: [String!]!
     smallImageUrl: String!
     largeImageUrl: String!
   }
@@ -62,6 +65,8 @@ export const typeDefs = /* GraphQL */ `
 
   type PortfolioCard {
     card: Card!
+    variant: String!
+    label: String!
     quantity: Int!
   }
 
@@ -72,6 +77,7 @@ export const typeDefs = /* GraphQL */ `
 
   type CollectionItem {
     cardId: ID!
+    variant: String!
     quantity: Int!
   }
 `;

@@ -5,6 +5,8 @@ const envSchema = z.object({
   AUTH_SECRET: z.string().min(1),
   NEXT_PUBLIC_APP_URL: z.string().url().default("http://localhost:3000"),
   POKEMON_TCG_API_KEY: z.string().optional(),
+  // Segredo do cron de sincronização do catálogo (Vercel Cron envia como Bearer).
+  CRON_SECRET: z.string().optional(),
 });
 
 export type Env = z.infer<typeof envSchema>;

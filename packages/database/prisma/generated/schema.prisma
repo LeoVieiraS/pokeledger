@@ -34,6 +34,7 @@ model Card {
   setId           String
   number          String
   name            String
+  rarity          String?
   smallImageUrl   String
   largeImageUrl   String
   set             CardSet          @relation(fields: [setId], references: [id])
@@ -46,10 +47,11 @@ model CollectionItem {
   id       String @id @default(cuid())
   userId   String
   cardId   String
+  variant  String @default("NORMAL")
   quantity Int    @default(0)
   user     User   @relation(fields: [userId], references: [id])
   card     Card   @relation(fields: [cardId], references: [id])
 
-  @@unique([userId, cardId])
+  @@unique([userId, cardId, variant])
   @@index([userId])
 }

@@ -17,17 +17,17 @@ export function CardZoomModal({ entry, onClose }: CardZoomModalProps) {
           onClose();
         }
       }}
-      title={entry?.card.name ?? ""}
+      title={entry ? `${entry.card.name} · ${entry.label}` : ""}
     >
       {entry ? (
         <div className="flex flex-col items-center gap-3">
           <img
             src={entry.card.largeImageUrl}
-            alt={entry.card.name}
+            alt={`${entry.card.name} (${entry.label})`}
             className="aspect-[5/7] max-h-[70vh] w-full object-contain"
           />
           <p className="text-sm text-poke-ink-500 dark:text-poke-ink-300">
-            Número {entry.card.number} · Você possui {entry.quantity}{" "}
+            Número {entry.card.number} · {entry.label} · Você possui {entry.quantity}{" "}
             {entry.quantity === 1 ? "cópia" : "cópias"}
           </p>
         </div>

@@ -6,15 +6,20 @@ export interface CardSetDTO {
   series: string;
   releaseDate: string;
   printedTotal: number;
+  ptcgoCode: string | null;
   logoUrl: string;
   symbolUrl: string;
 }
+
+export type CardVariant = "NORMAL" | "FOIL" | "REVERSE_FOIL";
 
 export interface CardDTO {
   id: string;
   setId: string;
   number: string;
   name: string;
+  rarity: string | null;
+  variants: string[];
   smallImageUrl: string;
   largeImageUrl: string;
 }
@@ -28,6 +33,8 @@ export interface CollectionProgressDTO {
 
 export interface PortfolioCardDTO {
   card: CardDTO;
+  variant: CardVariant;
+  label: string;
   quantity: number;
 }
 
@@ -48,6 +55,7 @@ const COLLECTIONS_QUERY = /* GraphQL */ `
         series
         releaseDate
         printedTotal
+        ptcgoCode
         logoUrl
         symbolUrl
       }
@@ -72,12 +80,16 @@ const PORTFOLIO_QUERY = /* GraphQL */ `
         symbolUrl
       }
       cards {
+        variant
+        label
         quantity
         card {
           id
           setId
           number
           name
+          rarity
+          variants
           smallImageUrl
           largeImageUrl
         }
@@ -91,18 +103,20 @@ export async function fetchPortfolio(setId: string): Promise<{ portfolio: Portfo
 }
 
 const INCREMENT_CARD_MUTATION = /* GraphQL */ `
-  mutation IncrementCard($cardId: ID!) {
-    incrementCard(cardId: $cardId) {
+  mutation IncrementCard($cardId: ID!, $variant: String!) {
+    incrementCard(cardId: $cardId, variant: $variant) {
       cardId
+      variant
       quantity
     }
   }
 `;
 
 const DECREMENT_CARD_MUTATION = /* GraphQL */ `
-  mutation DecrementCard($cardId: ID!) {
-    decrementCard(cardId: $cardId) {
+  mutation DecrementCard($cardId: ID!, $variant: String!) {
+    decrementCard(cardId: $cardId, variant: $variant) {
       cardId
+      variant
       quantity
     }
   }
@@ -110,13 +124,23 @@ const DECREMENT_CARD_MUTATION = /* GraphQL */ `
 
 export interface CollectionItemDTO {
   cardId: string;
+  variant: CardVariant;
   quantity: number;
 }
 
-export async function incrementCard(cardId: string): Promise<{ incrementCard: CollectionItemDTO }> {
-  return graphqlClient.request(INCREMENT_CARD_MUTATION, { cardId });
+export interface CardVariantInput {
+  cardId: string;
+  variant: CardVariant;
 }
 
-export async function decrementCard(cardId: string): Promise<{ decrementCard: CollectionItemDTO }> {
-  return graphqlClient.request(DECREMENT_CARD_MUTATION, { cardId });
+export async function incrementCard(
+  input: CardVariantInput,
+): Promise<{ incrementCard: CollectionItemDTO }> {
+  return graphqlClient.request(INCREMENT_CARD_MUTATION, input);
+}
+
+export async function decrementCard(
+  input: CardVariantInput,
+): Promise<{ decrementCard: CollectionItemDTO }> {
+  return graphqlClient.request(DECREMENT_CARD_MUTATION, input);
 }

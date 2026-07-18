@@ -17,6 +17,7 @@ export interface PokemonTcgCard {
   readonly id: string;
   readonly number: string;
   readonly name: string;
+  readonly rarity?: string;
   readonly images: { readonly small: string; readonly large: string };
 }
 
@@ -30,6 +31,27 @@ export class PokemonTcgApiClient {
       `/sets?orderBy=-releaseDate&pageSize=${limit}`,
     );
     return data.data;
+  }
+
+  async fetchAllSets(): Promise<PokemonTcgSet[]> {
+    const sets: PokemonTcgSet[] = [];
+    let page = 1;
+
+    for (;;) {
+      const data = await this.getJson<{ data: PokemonTcgSet[] }>(
+        `/sets?orderBy=-releaseDate&pageSize=${PAGE_SIZE}&page=${page}`,
+      );
+
+      sets.push(...data.data);
+
+      if (data.data.length < PAGE_SIZE) {
+        break;
+      }
+
+      page += 1;
+    }
+
+    return sets;
   }
 
   async fetchCardsForSet(setId: string): Promise<PokemonTcgCard[]> {

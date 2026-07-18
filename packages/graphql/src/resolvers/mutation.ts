@@ -1,5 +1,5 @@
 import { requireUserId } from "@pokeledger/auth";
-import type { RegisterUserInput } from "@pokeledger/domain";
+import type { CardVariant, RegisterUserInput } from "@pokeledger/domain";
 import type { GraphQLContext } from "../context";
 
 export const Mutation = {
@@ -14,19 +14,27 @@ export const Mutation = {
 
   incrementCard(
     _parent: unknown,
-    args: { cardId: string },
+    args: { cardId: string; variant: CardVariant },
     context: GraphQLContext,
   ) {
     const userId = requireUserId(context.userId);
-    return context.useCases.incrementCollectionItem.execute({ userId, cardId: args.cardId });
+    return context.useCases.incrementCollectionItem.execute({
+      userId,
+      cardId: args.cardId,
+      variant: args.variant,
+    });
   },
 
   decrementCard(
     _parent: unknown,
-    args: { cardId: string },
+    args: { cardId: string; variant: CardVariant },
     context: GraphQLContext,
   ) {
     const userId = requireUserId(context.userId);
-    return context.useCases.decrementCollectionItem.execute({ userId, cardId: args.cardId });
+    return context.useCases.decrementCollectionItem.execute({
+      userId,
+      cardId: args.cardId,
+      variant: args.variant,
+    });
   },
 };

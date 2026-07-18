@@ -1,3 +1,4 @@
+import { deriveCardVariants } from "@pokeledger/domain";
 import type { Card, CardCatalogRepository, CardSet } from "@pokeledger/domain";
 import type { PrismaClient } from "../client";
 
@@ -58,6 +59,7 @@ interface PrismaCardRecord {
   setId: string;
   number: string;
   name: string;
+  rarity: string | null;
   smallImageUrl: string;
   largeImageUrl: string;
 }
@@ -69,5 +71,7 @@ function toDomainCard(record: PrismaCardRecord): Card {
     number: record.number,
     name: record.name,
     images: { small: record.smallImageUrl, large: record.largeImageUrl },
+    rarity: record.rarity,
+    variants: deriveCardVariants(record.rarity),
   };
 }

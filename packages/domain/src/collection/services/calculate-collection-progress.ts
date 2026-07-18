@@ -8,10 +8,15 @@ export interface CollectionProgress {
   readonly missingCount: number;
 }
 
+/** Chave que identifica uma versão específica de uma carta possuída: `${cardId}|${variant}`. */
+export function ownershipKey(cardId: string, variant: string): string {
+  return `${cardId}|${variant}`;
+}
+
 export function calculateCollectionProgress(
   sets: readonly CardSet[],
   cards: readonly Card[],
-  ownedCardIds: ReadonlySet<string>,
+  ownedKeys: ReadonlySet<string>,
 ): CollectionProgress[] {
   const cardsBySet = new Map<string, Card[]>();
 
@@ -26,8 +31,17 @@ export function calculateCollectionProgress(
 
   return sets.map((set) => {
     const setCards = cardsBySet.get(set.id) ?? [];
-    const ownedCount = setCards.filter((card) => ownedCardIds.has(card.id)).length;
-    const totalCount = setCards.length;
+    let totalCount = 0;
+    let ownedCount = 0;
+
+    for (const card of setCards) {
+      for (const variant of card.variants) {
+        totalCount += 1;
+        if (ownedKeys.has(ownershipKey(card.id, variant))) {
+          ownedCount += 1;
+        }
+      }
+    }
 
     return {
       set,

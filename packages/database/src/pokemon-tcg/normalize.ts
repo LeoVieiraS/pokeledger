@@ -16,6 +16,7 @@ export interface CardRecord {
   setId: string;
   number: string;
   name: string;
+  rarity: string | null;
   smallImageUrl: string;
   largeImageUrl: string;
 }
@@ -39,6 +40,7 @@ export function normalizeCard(raw: PokemonTcgCard, setId: string): CardRecord {
     setId,
     number: raw.number,
     name: raw.name,
+    rarity: raw.rarity ?? null,
     smallImageUrl: raw.images.small,
     largeImageUrl: raw.images.large,
   };
