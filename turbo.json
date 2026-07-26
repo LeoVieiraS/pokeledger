@@ -4,6 +4,28 @@
   "tasks": {
     "build": {
       "dependsOn": ["^build"],
+      // O turbo roda em env mode strict: variável não declarada aqui NÃO chega no build. Isso
+      // importa principalmente para NEXT_PUBLIC_*, que o Next inlina em build time — sem declarar,
+      // o valor vira `undefined` no bundle. As demais também entram no hash do cache, então
+      // trocar qualquer uma invalida o build cacheado corretamente.
+      "env": [
+        "NEXT_PUBLIC_APP_URL",
+        "DATABASE_URL",
+        // Conexão direta que a integração Neon injeta; é a origem do valor de DIRECT_URL.
+        "DATABASE_URL_UNPOOLED",
+        "DIRECT_URL",
+        "AUTH_SECRET",
+        "CRON_SECRET",
+        "POKEMON_TCG_API_KEY",
+        "SEED_SET_COUNT",
+        // Injetadas pela integração Neon e pela própria Vercel; a app não as usa, mas declará-las
+        // silencia o warning de "variáveis ausentes do turbo.json" no build.
+        "NEON_*",
+        "POSTGRES_*",
+        "PG*",
+        "VITE_NEON_AUTH_URL",
+        "ENABLE_EXPERIMENTAL_COREPACK"
+      ],
       "outputs": [".next/**", "!.next/cache/**", "dist/**"]
     },
     "dev": {

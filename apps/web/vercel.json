@@ -1,5 +1,6 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "buildCommand": "cd ../.. && yarn workspace @pokeledger/database run db:migrate:deploy && yarn turbo run build --filter=web",
   "crons": [
     {
       "path": "/api/cron/sync-catalog",

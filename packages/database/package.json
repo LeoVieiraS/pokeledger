@@ -9,6 +9,8 @@
     ".": "./src/index.ts"
   },
   "scripts": {
+    "build": "prisma generate",
+    "postinstall": "prisma generate",
     "lint": "eslint src",
     "typecheck": "tsc --noEmit",
     "db:generate": "prisma generate",

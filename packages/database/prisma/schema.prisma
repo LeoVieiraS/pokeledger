@@ -1,6 +1,8 @@
 generator client {
   provider = "prisma-client-js"
   output   = "./generated"
+  // "native" cobre o dev local; "rhel-openssl-3.0.x" é o runtime das funções da Vercel.
+  binaryTargets = ["native", "rhel-openssl-3.0.x"]
 }
 
 datasource db {

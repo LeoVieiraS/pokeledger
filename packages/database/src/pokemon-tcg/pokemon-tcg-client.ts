@@ -1,7 +1,10 @@
 const BASE_URL = "https://api.pokemontcg.io/v2";
 const PAGE_SIZE = 250;
-const MAX_ATTEMPTS = 3;
-const RETRY_DELAY_MS = 500;
+// A pokemontcg.io devolve 500 esporádico mesmo em requisições válidas, então o backoff precisa ser
+// exponencial e tolerante: com 6 tentativas o pior caso espera ~31s antes de desistir.
+const MAX_ATTEMPTS = 6;
+const RETRY_DELAY_MS = 1000;
+const MAX_RETRY_DELAY_MS = 16_000;
 
 export interface PokemonTcgSet {
   readonly id: string;
@@ -22,6 +25,17 @@ export interface PokemonTcgCard {
 }
 
 export class PokemonTcgApiError extends Error {}
+
+/** Erro que não deve ser retentado (4xx que não 429). */
+class NonRetryableError extends Error {}
+
+const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
+
+/** Backoff exponencial com jitter, para não sincronizar retries em rajada. */
+function backoffDelayMs(attempt: number): number {
+  const base = Math.min(RETRY_DELAY_MS * 2 ** (attempt - 1), MAX_RETRY_DELAY_MS);
+  return base + Math.random() * (base / 2);
+}
 
 export class PokemonTcgApiClient {
   constructor(private readonly apiKey?: string) {}
@@ -89,23 +103,28 @@ export class PokemonTcgApiClient {
         }
 
         if (!response.ok) {
-          throw new PokemonTcgApiError(
+          // 4xx (exceto 429) não melhora com retry — falha imediatamente.
+          throw new NonRetryableError(
             `Pokémon TCG API retornou erro ${response.status} para ${path}`,
           );
         }
 
         return (await response.json()) as T;
       } catch (error) {
+        if (error instanceof NonRetryableError) {
+          throw new PokemonTcgApiError(error.message);
+        }
+
         lastError = error;
 
         if (attempt < MAX_ATTEMPTS) {
-          await new Promise((resolve) => setTimeout(resolve, RETRY_DELAY_MS * attempt));
+          await sleep(backoffDelayMs(attempt));
         }
       }
     }
 
     throw new PokemonTcgApiError(
-      `Falha ao consultar a Pokémon TCG API em ${path}: ${String(lastError)}`,
+      `Falha ao consultar a Pokémon TCG API em ${path} após ${MAX_ATTEMPTS} tentativas: ${String(lastError)}`,
     );
   }
 }
