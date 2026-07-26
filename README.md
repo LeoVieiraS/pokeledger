@@ -55,7 +55,41 @@ set novo. A rota exige `Authorization: Bearer $CRON_SECRET` (a Vercel injeta ess
 curl -H "Authorization: Bearer $CRON_SECRET" https://SEU_APP/api/cron/sync-catalog
 ```
 
-> Deploy na Vercel: defina o **Root Directory** do projeto como `apps/web` (onde fica o `vercel.json`).
+## Deploy na Vercel
+
+O projeto Vercel precisa de:
+
+- **Root Directory** = `apps/web` (onde fica o `vercel.json`), framework **Next.js**.
+- **Env var `ENABLE_EXPERIMENTAL_COREPACK=1`** — sem isso a Vercel instala com Yarn 1, que não
+  entende o protocolo `workspace:*` do lockfile Yarn 4.
+- Envs: `DATABASE_URL` (pooled) e `DIRECT_URL` (não-pooled, para `prisma migrate`), `AUTH_SECRET`,
+  `CRON_SECRET`. O banco é provisionado pela integração Neon do Marketplace, que injeta
+  `DATABASE_URL` e `DATABASE_URL_UNPOOLED` — o `DIRECT_URL` é uma cópia deste último.
+
+O `buildCommand` (em `apps/web/vercel.json`) roda `prisma migrate deploy` antes do build, então
+migrations são aplicadas a cada deploy. O `prisma generate` roda via task `build` do pacote
+`@pokeledger/database` (dependência `^build` do turbo).
+
+### Query engine do Prisma nas funções serverless
+
+O client é gerado em `packages/database/prisma/generated`, mas o caminho absoluto que o Prisma grava
+no bundle é o da máquina de build (`/vercel/path0/...`), que não existe na lambda. Em runtime ele só
+procura o engine em caminhos relativos ao diretório da app — por isso
+`apps/web/scripts/copy-prisma-engine.mjs` copia os binários para `apps/web/prisma/generated` antes do
+`next build`, e o `outputFileTracingIncludes` (em `next.config.ts`) os inclui no bundle da função.
+O `binaryTargets` no `schema.prisma` garante que o engine `rhel-openssl-3.0.x` (runtime da Vercel)
+seja gerado junto com o `native` do dev local.
+
+**Sintoma se algo disso quebrar:** todas as rotas que tocam o banco falham em runtime com
+`PrismaClientInitializationError: could not locate the Query Engine` — mas o **build passa normal**.
+Só um request real à aplicação detecta isso.
+
+> **Atenção:** o `package.json` da raiz **não** pode ter `"type": "module"`. A Vercel guarda o
+> binário do Yarn baixado pelo corepack em `.vercel/cache/corepack/`, dentro do projeto; o Node
+> resolve o tipo de módulo desse arquivo pelo `package.json` mais próximo acima dele — que é o da
+> raiz — e carregar o `yarn.js` como ESM quebra o install com `Dynamic require of "util" is not
+> supported`. Cada pacote em `packages/*` declara o próprio `"type": "module"`, e o
+> `eslint.config.mjs` usa a extensão explícita, então nada depende do campo na raiz.
 
 ## Estrutura
 

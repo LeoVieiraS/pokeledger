@@ -21,7 +21,9 @@ npm-debug.log*
 
 .DS_Store
 
-prisma/generated/
+# Precisa do **/ — um padrão com "/" no meio é ancorado na raiz do repo e não pegaria
+# packages/database/prisma/generated/. Gerado por `prisma generate` no build/postinstall.
+**/prisma/generated/
 *.tsbuildinfo
 
 test-results/
@@ -34,3 +36,13 @@ e2e/.screenshots/
 /prompt
 /prompt_pokemon
 /fable-prompt
+.vercel
+.env*
+# O template precisa ficar versionado — .env* acima o pegaria.
+!.env.example
+
+# Engine do Prisma copiado no build (ver apps/web/scripts/copy-prisma-engine.mjs)
+apps/web/prisma/
+
+# Cache do corepack criado por `vercel build` local (COREPACK_HOME dentro do projeto).
+[SENSITIVE]/
