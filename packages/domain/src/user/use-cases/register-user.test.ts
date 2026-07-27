@@ -89,4 +89,35 @@ describe("RegisterUser", () => {
     expect(tokenRepository.tokens[0]?.tokenHash).not.toBe(emailedToken);
     expect(tokenRepository.tokens[0]?.tokenHash).toBe(`hashed-token:${emailedToken}`);
   });
+
+  // Entrega de e-mail falha na vida real: provedor fora do ar, rate limit, configuração errada.
+  // Se isso derrubasse o cadastro, a conta ficaria criada mas inacessível — o usuário não
+  // conseguiria entrar (pendente) nem se recadastrar ("e-mail já cadastrado").
+  it("still creates the account when sending the email fails", async () => {
+    const userRepository = createUserRepositoryFake();
+    const tokenRepository = createAccountTokenRepositoryFake();
+    const failingNotifier = {
+      sendEmailVerification: async () => {
+        throw new Error("provedor de e-mail fora do ar");
+      },
+      sendPasswordReset: async () => {},
+    };
+    const issuer = new AccountTokenIssuer(
+      tokenRepository,
+      createTokenGeneratorFake(),
+      failingNotifier,
+    );
+    const useCase = new RegisterUser(userRepository, passwordHasherFake, issuer);
+
+    const result = await useCase.execute({
+      email: "brock@pewter.com",
+      name: "Brock",
+      password: "onix12345",
+    });
+
+    expect(result.email).toBe("brock@pewter.com");
+    expect(userRepository.users).toHaveLength(1);
+    // O token precisa existir para que o botão de reenvio tenha o que reemitir.
+    expect(tokenRepository.tokens).toHaveLength(1);
+  });
 });
