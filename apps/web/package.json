@@ -16,6 +16,7 @@
     "@pokeledger/auth": "workspace:*",
     "@pokeledger/database": "workspace:*",
     "@pokeledger/domain": "workspace:*",
+    "@pokeledger/email": "workspace:*",
     "@pokeledger/graphql": "workspace:*",
     "@pokeledger/shared": "workspace:*",
     "@pokeledger/ui": "workspace:*",

@@ -1,5 +1,6 @@
-import type { CreateUserData, User, UserRepository } from "@pokeledger/domain";
+import { ConflictError, type CreateUserData, type User, type UserRepository } from "@pokeledger/domain";
 import type { PrismaClient } from "../client";
+import { isUniqueConstraintViolation } from "../prisma-errors";
 
 export class PrismaUserRepository implements UserRepository {
   constructor(private readonly prisma: PrismaClient) {}
@@ -15,7 +16,33 @@ export class PrismaUserRepository implements UserRepository {
   }
 
   async create(data: CreateUserData): Promise<User> {
-    const record = await this.prisma.user.create({ data });
+    try {
+      const record = await this.prisma.user.create({ data });
+      return toDomainUser(record);
+    } catch (error) {
+      // O caso de uso já checa duplicata antes de chamar aqui, mas entre a checagem e a escrita
+      // cabe outro cadastro com o mesmo e-mail. Sem este catch, essa corrida vira erro 500.
+      if (isUniqueConstraintViolation(error, "email")) {
+        throw new ConflictError("Já existe uma conta cadastrada com este e-mail");
+      }
+
+      throw error;
+    }
+  }
+
+  async markEmailVerified(userId: string, verifiedAt: Date): Promise<User> {
+    const record = await this.prisma.user.update({
+      where: { id: userId },
+      data: { emailVerifiedAt: verifiedAt },
+    });
+    return toDomainUser(record);
+  }
+
+  async updatePasswordHash(userId: string, passwordHash: string): Promise<User> {
+    const record = await this.prisma.user.update({
+      where: { id: userId },
+      data: { passwordHash },
+    });
     return toDomainUser(record);
   }
 }
@@ -25,6 +52,7 @@ interface PrismaUserRecord {
   email: string;
   name: string;
   passwordHash: string;
+  emailVerifiedAt: Date | null;
   createdAt: Date;
 }
 
@@ -34,6 +62,7 @@ function toDomainUser(record: PrismaUserRecord): User {
     email: record.email,
     name: record.name,
     passwordHash: record.passwordHash,
+    emailVerifiedAt: record.emailVerifiedAt,
     createdAt: record.createdAt,
   };
 }

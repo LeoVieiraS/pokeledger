@@ -6,7 +6,8 @@
   "main": "./src/index.ts",
   "types": "./src/index.ts",
   "exports": {
-    ".": "./src/index.ts"
+    ".": "./src/index.ts",
+    "./password": "./src/bcrypt-password-hasher.ts"
   },
   "scripts": {
     "lint": "eslint src",
@@ -16,7 +17,8 @@
   "dependencies": {
     "@pokeledger/domain": "workspace:*",
     "bcryptjs": "^3.0.2",
-    "next-auth": "5.0.0-beta.31"
+    "next-auth": "5.0.0-beta.31",
+    "zod": "^3.24.0"
   },
   "devDependencies": {
     "@pokeledger/config": "workspace:*",

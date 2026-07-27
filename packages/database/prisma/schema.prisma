@@ -1,12 +1,12 @@
 generator client {
-  provider = "prisma-client-js"
-  output   = "./generated"
+  provider      = "prisma-client-js"
+  output        = "./generated"
   // "native" cobre o dev local; "rhel-openssl-3.0.x" é o runtime das funções da Vercel.
   binaryTargets = ["native", "rhel-openssl-3.0.x"]
 }
 
 datasource db {
-  provider = "postgresql"
+  provider  = "postgresql"
   // Conexão usada pela aplicação/cron (em produção: string com pooling — PgBouncer/Neon pooler).
   url       = env("DATABASE_URL")
   // Conexão direta (sem pooler), usada por `prisma migrate`. Em dev, aponta para o mesmo banco.
@@ -18,12 +18,43 @@ model User {
   email           String           @unique
   name            String
   passwordHash    String
+  // null = conta ainda não confirmada por e-mail. Guarda *quando* foi verificada (e não um boolean)
+  // porque a data é útil para suporte e auditoria.
+  emailVerifiedAt DateTime?
   createdAt       DateTime         @default(now())
+  updatedAt       DateTime         @updatedAt
   collectionItems CollectionItem[]
+  tokens          UserToken[]
+}
+
+/// Token de uso único para confirmação de e-mail e redefinição de senha.
+///
+/// Uma tabela só, discriminada por `purpose`: os dois casos têm forma e ciclo de vida idênticos
+/// (emitir -> invalidar os anteriores -> buscar por hash -> consumir), então separá-los duplicaria
+/// porta, adapter e fake de teste sem ganho.
+///
+/// CUIDADO: a busca precisa filtrar por `purpose` dentro do `where`, nunca conferir depois de
+/// carregar — senão um token de confirmação passa a servir para trocar senha.
+model UserToken {
+  id String @id @default(cuid())
+
+  userId     String
+  /// Ver AccountTokenPurpose em @pokeledger/domain.
+  purpose    String
+  /// Apenas o SHA-256 do token. O valor em texto puro só existe em memória e dentro do e-mail.
+  tokenHash  String    @unique
+  expiresAt  DateTime
+  /// Marcar em vez de deletar permite distinguir "link já usado" de "link inexistente".
+  consumedAt DateTime?
+  createdAt  DateTime  @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, purpose])
 }
 
 model CardSet {
-  id           String   @id
+  id           String  @id
   name         String
   series       String
   releaseDate  String
