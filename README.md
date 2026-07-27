@@ -72,11 +72,12 @@ Decisões que não são óbvias no código:
   único antes do usuário clicar. Eles não executam JavaScript.
 - **A checagem de conta pendente vem depois da senha** no `verifyCredentials`. Antes, o login viraria
   um oráculo de quais e-mails têm cadastro pendente para quem não sabe a senha.
-- **Falha de envio não derruba o cadastro.** A conta e o token já foram gravados; só a entrega
-  falhou. Propagar o erro deixaria a conta criada e inacessível — o usuário não conseguiria entrar
-  (pendente) nem se recadastrar ("e-mail já cadastrado"). O cadastro conclui, a falha vai para o
-  log, e a tela de confirmação oferece o reenvio. O botão de reenvio, esse sim, reporta erro:
-  enviar é a única função dele.
+- **Falha de entrega nunca vira erro para quem chamou.** O `AccountTokenIssuer` engole a exceção
+  do envio e a registra no log. São duas razões: o cadastro não pode deixar a conta criada e
+  inacessível (sem login por estar pendente, sem recadastro por "e-mail já cadastrado"); e, nos
+  fluxos de reenvio e recuperação, a diferença entre "sucesso" (e-mail desconhecido, nada enviado)
+  e "erro" (e-mail conhecido, envio falhou) denunciaria justamente quem tem conta. O token fica
+  gravado, então o link continua válido se a entrega for retomada.
 - **Limitação conhecida:** com `session.strategy = "jwt"` e sem adapter, sessões já emitidas
   sobrevivem à troca de senha até expirarem. Corrigir exige gravar `passwordChangedAt` e comparar com
   o `iat` no callback `jwt` — custa uma leitura de usuário por requisição.
