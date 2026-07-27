@@ -7,7 +7,16 @@ export const typeDefs = /* GraphQL */ `
   }
 
   type Mutation {
-    register(input: RegisterInput!): AuthPayload!
+    register(input: RegisterInput!): RegisterPayload!
+    verifyEmail(token: String!): User!
+    """
+    Sempre retorna true, inclusive para e-mails sem conta: diferenciar as respostas transformaria
+    a mutation num verificador de quais endereços estão cadastrados.
+    """
+    resendVerificationEmail(email: String!): Boolean!
+    "Sempre retorna true — mesma proteção de resendVerificationEmail."
+    requestPasswordReset(email: String!): Boolean!
+    resetPassword(input: ResetPasswordInput!): User!
     incrementCard(cardId: ID!, variant: String!): CollectionItem!
     decrementCard(cardId: ID!, variant: String!): CollectionItem!
   }
@@ -16,6 +25,8 @@ export const typeDefs = /* GraphQL */ `
     id: ID!
     email: String!
     name: String!
+    "Nulo enquanto a conta não confirmou o e-mail. Contas não confirmadas não autenticam."
+    emailVerifiedAt: String
   }
 
   input RegisterInput {
@@ -24,7 +35,16 @@ export const typeDefs = /* GraphQL */ `
     password: String!
   }
 
-  type AuthPayload {
+  input ResetPasswordInput {
+    token: String!
+    password: String!
+  }
+
+  """
+  O cadastro não autentica ninguém — o acesso só vem depois da confirmação por e-mail. Por isso
+  este payload não se chama AuthPayload.
+  """
+  type RegisterPayload {
     user: User!
   }
 

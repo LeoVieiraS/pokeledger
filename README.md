@@ -29,6 +29,11 @@ yarn workspace web run dev
 
 Acesse http://localhost:3000 — crie uma conta em `/register`.
 
+> **Confirmação de e-mail em dev:** a conta nasce pendente e só autentica depois de confirmada. Sem
+> `RESEND_API_KEY` configurada, o app usa o `ConsoleAccountNotifier` e **imprime o link de
+> confirmação no stdout do `yarn dev`** em vez de enviar e-mail. Copie o link de lá para ativar a
+> conta. O mesmo vale para o link de redefinição de senha.
+
 ## Comandos úteis
 
 - `yarn turbo run typecheck` — typecheck em todos os pacotes
@@ -41,6 +46,43 @@ Acesse http://localhost:3000 — crie uma conta em `/register`.
 - `yarn workspace @pokeledger/database run db:repair-variants` — corrige posses cuja versão
   (foil) não existe mais nas variants derivadas da carta, remapeando para uma versão válida
   (idempotente). Rode após mudanças na regra de variants ou na raridade das cartas.
+
+## Contas e e-mail
+
+O cadastro exige um e-mail real: a conta nasce com `emailVerifiedAt` nulo e o `authorize()` do
+Auth.js **recusa o login até a confirmação** — o cadastro não autentica ninguém. Fluxos disponíveis:
+
+| Rota | Papel |
+|---|---|
+| `/verify-email?token=…` | confirma a conta (idempotente: clicar duas vezes dá sucesso) |
+| `/resend-verification` | reenvia o link de confirmação |
+| `/forgot-password` | pede o link de redefinição de senha |
+| `/reset-password?token=…` | define a nova senha |
+
+Decisões que não são óbvias no código:
+
+- **Os tokens são gravados só como SHA-256.** O valor em texto puro existe em memória e dentro do
+  e-mail, nunca no banco nem em log. Não é bcrypt porque o token já tem 256 bits de entropia (não há
+  dicionário a atacar) e um hash salgado impediria a busca por índice único.
+- **Reenvio e redefinição sempre respondem sucesso**, mesmo para e-mail sem conta. Diferenciar as
+  respostas transformaria os formulários num verificador de quem está cadastrado. O cadastro é a
+  exceção consciente: e-mail duplicado retorna conflito, porque o contrário arruinaria a experiência.
+- **A confirmação acontece no cliente, não no `GET` da página.** Scanners corporativos de link
+  (Outlook SafeLinks, antivírus) abrem os links do e-mail automaticamente e queimariam o token de uso
+  único antes do usuário clicar. Eles não executam JavaScript.
+- **A checagem de conta pendente vem depois da senha** no `verifyCredentials`. Antes, o login viraria
+  um oráculo de quais e-mails têm cadastro pendente para quem não sabe a senha.
+- **Falha de envio não derruba o cadastro.** A conta e o token já foram gravados; só a entrega
+  falhou. Propagar o erro deixaria a conta criada e inacessível — o usuário não conseguiria entrar
+  (pendente) nem se recadastrar ("e-mail já cadastrado"). O cadastro conclui, a falha vai para o
+  log, e a tela de confirmação oferece o reenvio. O botão de reenvio, esse sim, reporta erro:
+  enviar é a única função dele.
+- **Limitação conhecida:** com `session.strategy = "jwt"` e sem adapter, sessões já emitidas
+  sobrevivem à troca de senha até expirarem. Corrigir exige gravar `passwordChangedAt` e comparar com
+  o `iat` no callback `jwt` — custa uma leitura de usuário por requisição.
+
+Rate limiting é só o cooldown de 60s por conta/finalidade dentro do `AccountTokenIssuer`. Limite por
+IP (Vercel WAF ou Upstash) continua fora do escopo.
 
 ## Atualização automática do catálogo
 
@@ -65,6 +107,11 @@ O projeto Vercel precisa de:
 - Envs: `DATABASE_URL` (pooled) e `DIRECT_URL` (não-pooled, para `prisma migrate`), `AUTH_SECRET`,
   `CRON_SECRET`. O banco é provisionado pela integração Neon do Marketplace, que injeta
   `DATABASE_URL` e `DATABASE_URL_UNPOOLED` — o `DIRECT_URL` é uma cópia deste último.
+- **`RESEND_API_KEY` e `EMAIL_FROM`** (obrigatórias em produção — sem elas ninguém confirma cadastro
+  nem recupera senha). Provisionar com
+  `vercel integration add resend -m domain=<seu-dominio> -m region=sa-east-1 -p free`. **A Resend
+  exige um domínio próprio verificado**: o remetente padrão `onboarding@resend.dev` só entrega para
+  o e-mail dono da conta, então sem DNS configurado o cadastro não funciona para usuários reais.
 
 O `buildCommand` (em `apps/web/vercel.json`) roda `prisma migrate deploy` antes do build, então
 migrations são aplicadas a cada deploy. O `prisma generate` roda via task `build` do pacote

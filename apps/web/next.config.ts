@@ -6,6 +6,7 @@ const nextConfig: NextConfig = {
   transpilePackages: [
     "@pokeledger/domain",
     "@pokeledger/database",
+    "@pokeledger/email",
     "@pokeledger/auth",
     "@pokeledger/graphql",
     "@pokeledger/ui",

@@ -3,5 +3,7 @@
 // eslint-disable-next-line @typescript-eslint/triple-slash-reference
 /// <reference path="./types.d.ts" />
 export { BcryptPasswordHasher } from "./bcrypt-password-hasher";
+export { CryptoTokenGenerator } from "./crypto-token-generator";
 export { createAuthConfig, type AuthConfigDependencies } from "./auth-config";
+export { EmailNotVerifiedSignin } from "./errors";
 export { requireUserId } from "./require-user-id";

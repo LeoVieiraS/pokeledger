@@ -1,5 +1,7 @@
 import {
   ConflictError,
+  EmailNotVerifiedError,
+  InvalidTokenError,
   NotFoundError,
   UnauthorizedError,
   ValidationError,
@@ -26,5 +28,16 @@ export const maskError: MaskError = (error, message) => {
     return new GraphQLError(original.message, { extensions: { code: "UNAUTHENTICATED" } });
   }
 
+  if (original instanceof InvalidTokenError) {
+    return new GraphQLError(original.message, { extensions: { code: "INVALID_TOKEN" } });
+  }
+
+  if (original instanceof EmailNotVerifiedError) {
+    return new GraphQLError(original.message, { extensions: { code: "EMAIL_NOT_VERIFIED" } });
+  }
+
+  // Qualquer erro de domínio sem um branch acima cai aqui e tem a mensagem mascarada. É por isso
+  // que adicionar uma subclasse de DomainError exige voltar neste arquivo: sem isso, "link
+  // expirado" chega ao usuário como "erro inesperado".
   return new GraphQLError(message, { extensions: { code: "INTERNAL_SERVER_ERROR" } });
 };

@@ -18,6 +18,10 @@
         "CRON_SECRET",
         "POKEMON_TCG_API_KEY",
         "SEED_SET_COUNT",
+        // Envio dos e-mails de confirmação e redefinição de senha.
+        "RESEND_API_KEY",
+        "RESEND_*",
+        "EMAIL_FROM",
         // Injetadas pela integração Neon e pela própria Vercel; a app não as usa, mas declará-las
         // silencia o warning de "variáveis ausentes do turbo.json" no build.
         "NEON_*",

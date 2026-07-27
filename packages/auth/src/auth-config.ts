@@ -1,12 +1,9 @@
+import { EmailNotVerifiedError } from "@pokeledger/domain";
 import type { PasswordHasher, UserRepository } from "@pokeledger/domain";
 import type { NextAuthConfig } from "next-auth";
 import Credentials from "next-auth/providers/credentials";
-import { z } from "zod";
-
-const credentialsSchema = z.object({
-  email: z.string().trim().toLowerCase().email(),
-  password: z.string().min(1),
-});
+import { EmailNotVerifiedSignin } from "./errors";
+import { verifyCredentials } from "./verify-credentials";
 
 export interface AuthConfigDependencies {
   readonly userRepository: UserRepository;
@@ -25,28 +22,18 @@ export function createAuthConfig(deps: AuthConfigDependencies): NextAuthConfig {
           password: { label: "Senha", type: "password" },
         },
         async authorize(rawCredentials) {
-          const parsed = credentialsSchema.safeParse(rawCredentials);
+          try {
+            return await verifyCredentials(deps, rawCredentials);
+          } catch (error) {
+            // Tradução na fronteira: a regra é do domínio, mas só um CredentialsSignin chega ao
+            // cliente com o `code` preservado — qualquer outro erro vira CallbackRouteError
+            // genérico e a tela de login não conseguiria oferecer o reenvio da confirmação.
+            if (error instanceof EmailNotVerifiedError) {
+              throw new EmailNotVerifiedSignin();
+            }
 
-          if (!parsed.success) {
-            return null;
+            throw error;
           }
-
-          const user = await deps.userRepository.findByEmail(parsed.data.email);
-
-          if (!user) {
-            return null;
-          }
-
-          const isValidPassword = await deps.passwordHasher.verify(
-            parsed.data.password,
-            user.passwordHash,
-          );
-
-          if (!isValidPassword) {
-            return null;
-          }
-
-          return { id: user.id, email: user.email, name: user.name };
         },
       }),
     ],

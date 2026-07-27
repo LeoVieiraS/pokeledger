@@ -7,7 +7,7 @@ export const Query = {
       return null;
     }
 
-    return { id: context.userId, email: context.userEmail, name: context.userName };
+    return context.useCases.getCurrentUser.execute(context.userId);
   },
 
   dashboard(_parent: unknown, _args: unknown, context: GraphQLContext) {

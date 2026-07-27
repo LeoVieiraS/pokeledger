@@ -10,7 +10,8 @@
   },
   "scripts": {
     "lint": "eslint src",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
   },
   "dependencies": {
     "@graphql-tools/schema": "^10.0.0",
@@ -21,6 +22,7 @@
   },
   "devDependencies": {
     "@pokeledger/config": "workspace:*",
-    "typescript": "^5.7.0"
+    "typescript": "^5.7.0",
+    "vitest": "^2.1.0"
   }
 }

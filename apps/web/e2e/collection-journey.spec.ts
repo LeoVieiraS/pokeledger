@@ -1,23 +1,17 @@
 import { expect, test } from "@playwright/test";
+import { seedVerifiedUser } from "./support/seed-verified-user";
 
-function uniqueUser() {
-  const id = Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
-  return {
-    name: "Treinador Teste",
-    email: `treinador-${id}@pokeledger.test`,
-    password: "pikachu123",
-  };
-}
+// O cadastro pela interface deixa a conta pendente de confirmação, então esta jornada semeia um
+// usuário já confirmado e entra pelo login. O caminho de cadastro tem cobertura própria em
+// auth-journey.spec.ts.
+test("sign in, track a card, zoom, and export the collection", async ({ page }) => {
+  const user = await seedVerifiedUser();
 
-test("register, track a card, zoom, and export the collection", async ({ page }) => {
-  const user = uniqueUser();
-
-  await page.goto("/register");
+  await page.goto("/login");
   await page.waitForLoadState("networkidle");
-  await page.getByLabel("Nome").fill(user.name);
   await page.getByLabel("E-mail").fill(user.email);
   await page.getByLabel("Senha").fill(user.password);
-  await page.getByRole("button", { name: "Criar conta" }).click();
+  await page.getByRole("button", { name: "Entrar" }).click();
 
   await expect(page).toHaveURL(/\/dashboard$/);
   await expect(page.getByRole("heading", { name: "Dashboard" })).toBeVisible();
