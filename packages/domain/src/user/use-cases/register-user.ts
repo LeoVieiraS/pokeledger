@@ -46,17 +46,10 @@ export class RegisterUser {
       passwordHash,
     });
 
-    try {
-      await this.tokenIssuer.issueEmailVerification(user);
-    } catch (error) {
-      // A conta e o token já foram gravados; só a entrega falhou. Propagar o erro aqui criaria um
-      // beco sem saída: o usuário veria "erro inesperado", a conta existiria pendente, tentar de
-      // novo daria "e-mail já cadastrado" e ele não conseguiria nem entrar nem se recadastrar.
-      //
-      // Deixando o cadastro concluir, ele chega na tela de confirmação, que tem o botão de
-      // reenvio — e esse botão, sim, reporta falha de envio, porque enviar é a única função dele.
-      console.error("Falha ao enviar o e-mail de confirmação do cadastro:", error);
-    }
+    // O issuer engole falhas de entrega (ver o porquê lá): se o envio derrubasse o cadastro, a
+    // conta ficaria criada e inacessível — sem login, por estar pendente, e sem recadastro, por
+    // "e-mail já cadastrado". Assim o usuário chega à tela de confirmação, que oferece o reenvio.
+    await this.tokenIssuer.issueEmailVerification(user);
 
     return toPublicUser(user);
   }

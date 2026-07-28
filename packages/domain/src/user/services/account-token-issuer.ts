@@ -72,7 +72,20 @@ export class AccountTokenIssuer {
       expiresAt: new Date(now.getTime() + ttlMs),
     });
 
-    await notify(token);
+    try {
+      await notify(token);
+    } catch (error) {
+      // Falha de entrega não pode virar resposta de erro para quem chamou.
+      //
+      // Os três fluxos que emitem token respondem sucesso para e-mail sem conta, de propósito —
+      // é o que impede os formulários de revelarem quem está cadastrado. Se a falha de envio
+      // subisse, a diferença entre "sucesso" (e-mail desconhecido, nada enviado) e "erro"
+      // (e-mail conhecido, envio falhou) passaria a denunciar exatamente o que escondemos.
+      //
+      // O token já está gravado, então o link continua válido se a entrega for retomada; e a
+      // falha fica no log para quem opera o sistema.
+      console.error(`Falha ao enviar e-mail de conta (${purpose}):`, error);
+    }
   }
 
   private async isWithinCooldown(
